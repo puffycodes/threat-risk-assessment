@@ -25,6 +25,7 @@
     - An agent's tools become the skill's allowed-tools
     - Paths into docs/ point to the copies in the skill's folder
     - Links between copied files point to the copies; a link to a file that isn't copied is dropped, keeping its text
+    - A pointer to this project's README.md in a copied file is dropped, since the README isn't copied
     - "the assessor agent" becomes "the assessor skill", and the same for the other agents
     - Add a "How this skill runs" note listing what the skill may do, and that it must never send details of the subject to external services
     - For cursor, copilot and generic:
@@ -36,7 +37,7 @@
         - Allow a host that reaches files only through a shell to use it for file work, but never to install software or reach the network
     - Every exact rewrite must match its source once; if the source wording has changed, stop and name the rule to update
 - Check every built skill, and stop if one fails
-    - No path into docs/, no reference to an agent or subagent, and, for the target's kind, no Claude Code tool name, slash command or host name left in a skill or a file it copies
+    - No path into docs/, no reference to an agent or subagent, no pointer to this project's README.md, and, for the target's kind, no Claude Code tool name, slash command or host name left in a skill or a file it copies
     - Every file a skill names was copied, and no link leads outside the skill's folder
     - A failed build leaves the previous build in place
 - Version every build

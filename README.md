@@ -636,7 +636,7 @@ What the script changes:
 
 - An agent's `tools` becomes the skill's `allowed-tools`.
 - `docs/` paths point to the copies in the skill's folder.
-- Links between the copied files point to the copies. A link to a file the skill doesn't copy is dropped, keeping its text.
+- Links between the copied files point to the copies. A link to a file the skill doesn't copy is dropped, keeping its text. A pointer to this README is dropped too.
 - "the summarizer agent" becomes "the summarizer skill", and the same for the other agents.
 - Each skill gets a "How this skill runs" note listing the tools it may use. As a skill, it runs in the main conversation with every tool the environment has, so the note is the only limit.
 - **For Cursor, Copilot and generic:** the frontmatter keeps just `name` and `description`. Claude Code tool names are replaced with plain wording. `/clarify` asks one question at a time in the chat instead of in Claude Code's question dialog.

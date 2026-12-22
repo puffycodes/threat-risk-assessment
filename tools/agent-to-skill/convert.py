@@ -185,15 +185,23 @@ GENERIC_REWRITES = {
     ],
 }
 
-# Exact rewrites for the generic target in the docs/ files a skill copies,
-# keyed by path. Each old text must occur exactly once. The pointer to this
-# project's README is dropped, since the README isn't copied.
+# Exact rewrites for every target in the docs/ files a skill copies, keyed by
+# path. Each old text must occur exactly once. The pointer to this project's
+# README is dropped, since the README isn't copied.
+DOC_REWRITES = {
+    "docs/templates/clarifications-template.md": [
+        ("check that they still read it (README, \"What it relies on\").",
+         "check that they still read it."),
+    ],
+}
+
+# The same for the generic target only, applied after DOC_REWRITES.
 GENERIC_DOC_REWRITES = {
     "docs/templates/clarifications-template.md": [
         ("people answer with /clarify, in the assessment browser,",
          "people answer with the clarify skill, in the assessment browser,"),
         ("The assessment browser and /clarify parse this layout. If you change it, check that they still "
-         "read it (README, \"What it relies on\").",
+         "read it.",
          "The assessment browser and the clarify skill parse this layout. If you change it, check that "
          "they still read it."),
     ],
@@ -205,6 +213,7 @@ FORBIDDEN = [
     (r"`docs/", "a path into this project's docs/ folder", None),
     (r"\b(assessor|designer|summarizer) agent\b", "a reference to an agent", None),
     (r"\bsubagent\b", "a reference to a subagent", None),
+    (r"\(README\b", "a pointer to this project's README", None),
     (r"\b(Glob|Grep|WebSearch|WebFetch|AskUserQuestion)\b", "a Claude Code tool name", "neutral"),
     (r"\$ARGUMENTS", "Claude Code argument substitution", "neutral"),
     (r"\bwith (Edit|Write)\b|\bEdit or Write\b|\bWrite creates\b", "a Claude Code tool name", "neutral"),
@@ -438,6 +447,7 @@ def build_skill(source, target_name, target, out_skills, ver):
         if not src_doc.is_file():
             raise ConvertError(f"{source}: names {doc}, which doesn't exist")
         doc_text = src_doc.read_text(encoding="utf-8").replace("\r\n", "\n")
+        doc_text = apply_exact(doc_text, DOC_REWRITES.get(doc, []), doc, "DOC_REWRITES")
         if generic:
             doc_text = apply_exact(doc_text, GENERIC_DOC_REWRITES.get(doc, []), doc, "GENERIC_DOC_REWRITES")
         doc_text = fix_links(doc_text, doc, doc_paths)
@@ -445,7 +455,8 @@ def build_skill(source, target_name, target, out_skills, ver):
         if problems:
             raise ConvertError(f"{doc} ({target_name}, copied for {source}): the copy still has:\n"
                                + "\n".join(problems)
-                               + "\nAdd a rule to GENERIC_DOC_REWRITES in tools/agent-to-skill/convert.py.")
+                               + "\nAdd a rule to DOC_REWRITES (every target) or GENERIC_DOC_REWRITES in "
+                               "tools/agent-to-skill/convert.py.")
         dest = skill_dir / bundled_path(doc)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(doc_text, encoding="utf-8", newline="\n")
@@ -636,7 +647,8 @@ project's root folder.
   the agent allowed it), and never to send details of the subject to external services, but nothing enforces it.
 - **The model matters.** The procedures need exact work: scores, consistent IDs and an exact file layout. Use a
   capable model, and check the self-check results.
-- **Test once.** Run the assessor on one subject and compare the output with the original workspace's.
+- **Test once.** Run the assessor on one subject you know well. Check the output against your description of it,
+  and check the self-check results.
 - **Not included:** the assessment browser. Its answer files (`output/<subject>/answers/`) are still read if present.
 """
 
