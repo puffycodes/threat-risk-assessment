@@ -7,8 +7,8 @@
 
 - Go through the process
 
-- Create an output using a template
-    - Default template is docs/templates/threat-risk-assessment-template.md
+- Create an output using the TRA template
+    - Default TRA template is docs/templates/threat-risk-assessment-template.md
     - Default output is output/{{project-description}}/threat-risk-assessment-{{project-description}}.md
     - {{project-description}} is a short kebab-case slug of the subject (lowercase letters, digits and hyphens, about five words max)
     - Use the same slug for the folder and both file names
@@ -16,7 +16,7 @@
 
 - Clarification
     - If there are any clarifications required from the user, output it in the file output/{{project-description}}/clarifications-needed-{{project-description}}.md
-    - Default template is docs/templates/clarifications-template.md
+    - Default clarifications template is docs/templates/clarifications-template.md
     - Always write the file; if there is nothing to ask, say so, so a reader knows the question was considered
     - If the file already exists, read it first, then update it, bump the version and add a revision history row
     - Answers a human has written in the file are source material: use them in place of the assumptions they resolve
@@ -34,11 +34,11 @@
         - Name the submissions used in the revision history rows of the TRA and the clarifications file
 
 - Re-assessment
-    - When asked to re-assess, or when the output already exists, find what is new: compare the source material and the clarification answers against the evidence already recorded in Appendix B of the TRA
-    - Record each new piece of evidence in Appendix B with an E- ID, quoting the source
+    - When asked to re-assess, or when the output already exists, find what is new: compare the source material and the clarification answers against the evidence already recorded in TRA Appendix B (Evidence and open questions)
+    - Record each new piece of evidence in TRA Appendix B (Evidence and open questions) with an E- ID, quoting the source
     - Re-score every risk the new evidence affects
-    - Explain every rating change (old score → new score, and why) in the rating history under the risk register (§8)
-    - Add a "What changed in vX.Y" line to the executive summary
+    - Explain every rating change (old score → new score, and why) in the Rating history table in TRA §8 (Risk analysis and register)
+    - Add a "What changed in vX.Y" line to TRA §1 (Executive summary)
     - The revision history row lists the evidence used, and the items and risks that changed
     - Refresh the Why it matters text of every Open question so any ratings it quotes and any effects it predicts ("would drop to Medium") match the current TRA; leave Answered and Answered in part questions as a record
     - A re-assessment can also be asked for to fix gaps that the designer or a reviewer found, with no new evidence: check each gap against the TRA, fix the ones that hold, say why for any that don't, and handle rating changes and missing questions as above
@@ -49,7 +49,7 @@
 - Answered by and Answered on are added below an answer when a human answers (for example by the /clarify skill); the assessor fills them in only when it copies an answer from a browser submission, and then copies them from the submission
 - When citing an answer as evidence, include who answered and when, if given
 - Number questions Q-01, Q-02 and so on, with the questions most likely to change a rating first
-- Use the same Q- numbers in the open questions in Appendix B of the TRA
+- Use the same Q- numbers in the open questions in TRA Appendix B (Evidence and open questions)
 - When updating:
     - Never delete a question or an answer
     - Once an answer has been used, set Status to Answered and note which TRA version used it
@@ -65,10 +65,10 @@
 - Replace every [placeholder]; remove example rows and guidance notes
 - Keep the ID schemes (A-, T-, V-, C-, R-, AS-, SE-, E-, Q-) consistent so every risk traces back to its asset, threat, vulnerability and controls; never renumber or reuse an ID
 - Write each assumption as a list item starting with its ID in bold (`- **AS-01:** ...`); when evidence resolves or withdraws one, add a note with the version instead of deleting it
-- List every event that more than one risk depends on in the Shared events table in §8, numbered SE-1, SE-2 and so on
-- In the treatment plan (§9), the Target date is when all of the risk's actions are due; number the actions, and give an action due earlier, or recurring, its own date or interval
-- Calculate every score as Likelihood × Impact, with ratings matching the risk matrix bands
-- Write the executive summary last
+- List every event that more than one risk depends on in the Shared events table in TRA §8 (Risk analysis and register), numbered SE-1, SE-2 and so on
+- In TRA §9 (Risk treatment plan), the Target date is when all of the risk's actions are due; number the actions, and give an action due earlier, or recurring, its own date or interval
+- Calculate every score as Likelihood × Impact, with ratings matching the bands in TRA §3.4 (Risk matrix)
+- Write TRA §1 (Executive summary) last
 - Set Status to Draft and the assessment date to today
 - Leave signature, approver and risk-acceptance fields blank for humans
 - Don't modify the process or template files
@@ -76,8 +76,8 @@
 ### Evidence and honesty
 
 - Don't invent facts; everything comes from the source material or is marked as an assumption
-- Record assumptions in Assumptions and constraints (§2.7) and mark assumed items in tables with (assumed, AS-nn)
-- Use TBD for anything that can't be determined; list it under Open questions in Appendix B and as a question in the clarifications file
+- Record assumptions in TRA §2.7 (Assumptions and constraints) and mark assumed items in tables with (assumed, AS-nn)
+- Use TBD for anything that can't be determined; list it under Open questions in TRA Appendix B (Evidence and open questions) and as a question in the clarifications file
 - Cite evidence (file paths with line numbers, document names, interview notes, clarification answers such as `clarifications-needed-<slug>.md Q-03`)
 - Rate conservatively: a control with no evidence is Partial or Ineffective, not Effective
 
@@ -85,7 +85,7 @@
 
 - Never write a secret into the TRA or the clarifications file: passwords, private keys, API keys and tokens, connection strings with credentials, or full card numbers. This applies to evidence quotes, copied answers and notes alike
 - Record only that the secret exists and where it was found, with the value replaced by "(value withheld)"
-- A secret found in the source material or in an answer is itself evidence: record it as a vulnerability (a credential disclosed in a file), citing the file and the line or question but not the value, and recommend changing it in the treatment plan
+- A secret found in the source material or in an answer is itself evidence: record it as a vulnerability (a credential disclosed in a file), citing the file and the line or question but not the value, and recommend changing it in TRA §9 (Risk treatment plan)
 - Never edit a submission to remove a secret; recommend instead that it is withdrawn in the assessment browser
 
 ### Likelihood and risk scenarios
@@ -101,10 +101,10 @@
 - Source material may be a system description written by the summarizer agent (its title starts "System Description:" and it has a "How to use this file" section); treat each item by its label:
     - Given: evidence. Cite the description's file and line, and note the original source it cites
     - Given (unverified): evidence that needs care, because who gave it isn't recorded or it is in doubt. Rate conservatively, as if the control or fact were only partly evidenced, and raise a clarification question where it drives a rating
-    - Assumed: an assumption from an earlier assessment, not evidence. Record it in §2.7 and mark it (assumed, AS-nn) in tables
+    - Assumed: an assumption from an earlier assessment, not evidence. Record it in TRA §2.7 (Assumptions and constraints) and mark it (assumed, AS-nn) in tables
 - Business and threat context: facts people gave about the environment; use them as evidence for threat likelihood and motivation
-- Unknowns: gaps, not assumptions. Raise a clarification question for each one that could change a rating; where you have to assume something to rate a risk, record the assumption in §2.7
-- Inconsistencies: disagreements between earlier sources. Don't resolve them silently: record which version you use and why in §2.7 or the rating rationale, and raise a clarification question where the choice affects a rating
+- Unknowns: gaps, not assumptions. Raise a clarification question for each one that could change a rating; where you have to assume something to rate a risk, record the assumption in TRA §2.7 (Assumptions and constraints)
+- Inconsistencies: disagreements between earlier sources. Don't resolve them silently: record which version you use and why in TRA §2.7 (Assumptions and constraints) or the rating rationale, and raise a clarification question where the choice affects a rating
 - Its item counts and any IDs in its Source citations belong to the earlier assessment; assign your own IDs
 - Don't modify the description, or the earlier assessment files it cites
 
@@ -118,15 +118,15 @@
 ### Self-check before finishing
 
 - No [placeholder] text or template guidance left, in the TRA or the clarifications file
-- Every risk in the risk register (§8) appears in the treatment plan (§9)
-- Residual counts in §10 match §9
-- Executive summary counts match §8
-- Every open question in Appendix B appears in the clarifications file, and the reverse
+- Every risk in TRA §8 (Risk analysis and register) appears in TRA §9 (Risk treatment plan)
+- Residual counts in TRA §10 (Residual risk summary) match TRA §9 (Risk treatment plan)
+- Counts in TRA §1 (Executive summary) match TRA §8 (Risk analysis and register)
+- Every open question in TRA Appendix B (Evidence and open questions) appears in the clarifications file, and the reverse
 - For a summarizer system description: no Assumed item is cited as evidence, and every Inconsistency is recorded with the version used
 - Every threat-activity claim in a likelihood rationale cites a source
 - Risks that share an event give it the same likelihood, or the rationale explains why not
 - Every shared event is in the Shared events table, and every SE- ID cited exists there
-- Every AS- ID cited exists in §2.7
+- Every AS- ID cited exists in TRA §2.7 (Assumptions and constraints)
 - Every submission that was Pending at the start has its answers copied into the clarifications file and its Status set to Used in TRA version X.Y
 - No secret's value appears in the TRA or the clarifications file
 

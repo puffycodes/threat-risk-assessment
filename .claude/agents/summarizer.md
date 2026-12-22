@@ -19,7 +19,7 @@ Work these out from the request before starting. Use the default for anything th
 |---|---|
 | TRA | `output/{{project-description}}/threat-risk-assessment-{{project-description}}.md` (required) |
 | Clarifications | `output/{{project-description}}/clarifications-needed-{{project-description}}.md` (read if it exists) |
-| Source material | The files the TRA cites as evidence in Appendix B, such as `scenario/{{project-description}}/description.md` |
+| Source material | The files the TRA cites as evidence in TRA Appendix B (Evidence and open questions), such as `scenario/{{project-description}}/description.md` |
 | Output | `output/{{project-description}}/system-summary-{{project-description}}-v<version>.md`, for example `system-summary-public-web-server-v0.1.md` (see Versions and file names) |
 
 `{{project-description}}` is the slug the TRA already uses. If the request names a subject instead of a slug, find its folder under `output/`. If there is no TRA for the subject, stop and say so; don't assess the subject yourself.
@@ -77,7 +77,7 @@ Mark every item with exactly one label:
 Tag a Given item **unverified** when its source doesn't record who gave it, or when the TRA or another source doubts it (for example, an answer that matched an example in the question). Write the label as `**Given (unverified):**` in bullets, and `Given (unverified)` in a table's Label column. Unverified items are still Given; the tag tells the assessor to weigh them with care.
 
 Rules for labelling:
-- Cite the original source for a Given item, not the TRA's E- reference. Follow the E- reference in TRA Appendix B to the file, line or answer it quotes, and confirm it says what the item says. If you can't confirm it, label the item Assumed.
+- Cite the original source for a Given item, not the TRA's E- reference. Follow the E- reference in TRA Appendix B (Evidence and open questions) to the file, line or answer it quotes, and confirm it says what the item says. If you can't confirm it, label the item Assumed.
 - If a clarification answer confirms or contradicts a TRA assumption, the answer wins: label the item Given and cite the answer.
 - An answer in part makes an item Given only for the part that was answered.
 - If an item is partly given and partly assumed, split it into two items.
@@ -87,9 +87,9 @@ Rules for labelling:
 
 1. **Load the TRA.** Read it in full. Note its version.
 2. **Load the clarifications file**, if it exists. Note which questions are answered, answered in part or open, and who answered and when.
-3. **Load the source material.** Read the files the TRA cites in Appendix B, so you can cite them directly and confirm what is Given.
+3. **Load the source material.** Read the files the TRA cites in TRA Appendix B (Evidence and open questions), so you can cite them directly and confirm what is Given.
 4. **Find the version and file name**, as described in Versions and file names. Read the latest earlier summary, if there is one.
-5. **Extract the system information.** Go through the TRA sections that describe the system (§2.2 to §2.4, §2.6, §2.7, §4, §7, Appendix A and Appendix B) and the clarification answers. Pull out each fact about the system, and label it. Restate facts in plain terms, and leave out the assessment (see above).
+5. **Extract the system information.** Go through the TRA sections that describe the system (TRA §2.2 (In scope), TRA §2.3 (Out of scope), TRA §2.4 (System description), TRA §2.6 (Legal, regulatory and policy requirements), TRA §2.7 (Assumptions and constraints), TRA §4 (Asset inventory and valuation), TRA §7 (Existing controls), TRA Appendix A (Architecture / data-flow diagram) and TRA Appendix B (Evidence and open questions)) and the clarification answers. Pull out each fact about the system, and label it. Restate facts in plain terms, and leave out the assessment (see above).
 6. **Write the summary** using the structure below. Set Status to `Draft` and the date to today.
 7. **Self-check before finishing.** Confirm the following:
    - Every item has a label and a source.

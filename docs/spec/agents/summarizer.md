@@ -26,7 +26,7 @@
     - If there is no TRA for the subject, stop and say so; don't assess the subject
 - Also read:
     - output/{{project-description}}/clarifications-needed-{{project-description}}.md, if it exists
-    - the source material the TRA cites as evidence in Appendix B, such as scenario/{{project-description}}/description.md
+    - the source material the TRA cites as evidence in TRA Appendix B (Evidence and open questions), such as scenario/{{project-description}}/description.md
 - Don't read the security design or the security control list; they hold recommendations, not the system as it is
 
 - Create a system description from them

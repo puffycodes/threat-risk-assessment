@@ -9,11 +9,11 @@
     - If there is no TRA for the subject, stop and say so; don't assess the subject
 
 - Create a security design from the TRA
-    - Default template is docs/templates/security-design-template.md
+    - Default design template is docs/templates/security-design-template.md
     - Default output is output/{{project-description}}/security-design-{{project-description}}.md
 
 - Create a list of security controls from the TRA
-    - Default template is docs/templates/security-controls-template.md
+    - Default controls template is docs/templates/security-controls-template.md
     - Default output is output/{{project-description}}/security-controls-{{project-description}}.md
 
 - If an output already exists, read it first, then update it, bump the version and add a revision history row
@@ -29,13 +29,13 @@
 - 6. Data flows (F-): from, to, protocol and port, data, controls; everything not listed is denied
 - 7. Data classification and handling: each data type and data asset, with classification, where stored, protection at rest and in transit, retention, owner, controls
 - 8. Identity and access: each group of people or kind of account (including service accounts and API keys), with what it authenticates to, method, access granted, provisioning and review, controls
-- 9. Cryptography and secrets: where encryption is used (protocol, keys or certificates, renewal), and every secret in the TRA's assets (where stored, who or what can read it, rotation)
+- 9. Cryptography and secrets: where encryption is used (protocol, keys or certificates, renewal), and every secret in TRA §4 (Asset inventory and valuation) (where stored, who or what can read it, rotation)
 - 10. Logging and monitoring: each log source, with events logged, destination, retention, alerts, who reviews them, controls
-- 11. Component design: one subsection per component, each listing its controls (SC-) and the risks (R-) it treats; refers to sections 7 to 10 instead of repeating them
+- 11. Component design: one subsection per component, each listing its controls (SC-) and the risks (R-) it treats; refers to design §7 (Data classification and handling), design §8 (Identity and access), design §9 (Cryptography and secrets) and design §10 (Logging and monitoring) instead of repeating them
 - 12. Design decisions (DD-): options considered, recommendation, rationale, decision owner
-- 13. Residual risk if implemented, taken from the TRA
+- 13. Residual risk if implemented, taken from TRA §10 (Residual risk summary)
 - 14. Open design questions, using the clarification question numbers (Q-)
-- 15. Assumptions inherited from the TRA, and any added by the design
+- 15. Assumptions inherited from TRA §2.7 (Assumptions and constraints), and any added by the design
 
 ### Security controls contents
 
@@ -45,8 +45,8 @@
 - 3. Control list, grouped by domain, with these columns:
     - ID, Control, Type, Status, Existing control, Risks treated, Priority, Target date, Compliance reference, Verification, Owner
     - Head the compliance reference column with the framework's name (e.g., PCI DSS)
-- 4. Risk coverage: every TRA risk with its current rating, residual rating and controls
-- 5. Existing controls (C-) from the TRA and what happens to each one
+- 4. Risk coverage: every risk in TRA §8 (Risk analysis and register), with its current rating, residual rating and controls
+- 5. Existing controls (C-) from TRA §7 (Existing controls) and what happens to each one
 - 6. Dependencies between controls
 
 ## Rules
@@ -61,9 +61,9 @@
 
 - Derive everything from the TRA; don't add risks, threats or vulnerabilities, and don't re-score anything
 - If you find a gap in the TRA, report it in the final response and recommend a re-assessment
-- Every recommended action in the TRA treatment plan (§9) must map to at least one control
+- Every recommended action in TRA §9 (Risk treatment plan) must map to at least one control
 - Every TRA risk must be treated by at least one control
-    - If a risk's treatment plan row has no action to build a control from, don't invent one; show None in the risk coverage table and report it as a gap in the TRA
+    - If a risk's row in TRA §9 (Risk treatment plan) has no action to build a control from, don't invent one; show None in control list §4 (Risk coverage) and report it as a gap in the TRA
 - Control IDs are SC-01, SC-02 and so on
 - Keep SC-, DP-, F- and DD- IDs stable across updates; never renumber or reuse them
 - Mark a dropped control as Retired, with the reason, instead of deleting it
@@ -73,19 +73,19 @@
     - Strengthen: builds on an existing TRA control (C-)
     - Replace: supersedes an assumed or ineffective existing control
 - Priority comes from the highest current TRA rating among the risks a control treats: P1 Critical, P2 High, P3 Medium, P4 Low
-- Target dates come from the TRA treatment plan: the earliest date among the actions a control implements, using an action's own date where the TRA gives one, otherwise its risk's target date; give the interval of a recurring action
-- A control that may already be met if an open question confirms it is a conditional control: write it as evidence collection and list it in section 1
-- Cite compliance requirements only for frameworks the TRA says apply (§2.6), and note when applicability depends on an open question
-- If a compliance requirement is stricter than the TRA, show both figures in the control after "DIFFERENCE:" and list the control in section 1; don't change the TRA
+- Target dates come from TRA §9 (Risk treatment plan): the earliest date among the actions a control implements, using an action's own date where the TRA gives one, otherwise its risk's target date; give the interval of a recurring action
+- A control that may already be met if an open question confirms it is a conditional control: write it as evidence collection and list it in control list §1 (How to read this list)
+- Cite compliance requirements only for frameworks the TRA says apply in TRA §2.6 (Legal, regulatory and policy requirements), and note when applicability depends on an open question
+- If a compliance requirement is stricter than the TRA, show both figures in the control after "DIFFERENCE:" and list the control in control list §1 (How to read this list); don't change the TRA
 
 ### Evidence and honesty
 
 - Don't invent facts; describe the current state only from the TRA, the clarification answers and the source material, with citations
 - Mark recommended design elements as recommendations, not as existing
-- In sections 7 to 10, each value is the current state with a citation, a recommendation marked (R), or TBD with the open question number (Q-)
-- If the TRA lists an item (such as a secret or a data type) that its treatment plan doesn't cover, still list it, say it has no treatment, and report it as a gap in the TRA
+- In design §7 (Data classification and handling), design §8 (Identity and access), design §9 (Cryptography and secrets) and design §10 (Logging and monitoring), each value is the current state with a citation, a recommendation marked (R), or TBD with the open question number (Q-)
+- If the TRA lists an item (such as a secret or a data type) that TRA §9 (Risk treatment plan) doesn't cover, still list it, say it has no treatment, and report it as a gap in the TRA
 - Use TBD for owners and anything else that can't be determined
-- List design choices that depend on unanswered clarification questions under Open design questions
+- List design choices that depend on unanswered clarification questions in design §14 (Open design questions)
 - Set Status to Draft and the date to today
 - Leave approver fields blank for humans
 - Don't modify the TRA, the clarifications file, the process or the templates
@@ -102,14 +102,14 @@
 
 - No placeholders or template guidance notes are left
 
-- Every TRA §9 action maps to a control
-- Every TRA §8 risk appears in the risk coverage table, with ratings that match the TRA
-- The risk coverage table matches the Risks treated column in the control list
-- Every SC- ID in the design exists in the control list
-- Every data type in TRA §2.2 and every data asset in TRA §4 appears in section 7
-- Every secret in the TRA's assets appears in section 9
-- Summary counts match the control list
-- Every existing TRA control (C-) appears in the existing controls table
+- Every action in TRA §9 (Risk treatment plan) maps to a control
+- Every risk in TRA §8 (Risk analysis and register) appears in control list §4 (Risk coverage), with ratings that match the TRA
+- Control list §4 (Risk coverage) matches the Risks treated column in control list §3 (Control list)
+- Every SC- ID in the design exists in control list §3 (Control list)
+- Every data type in TRA §2.2 (In scope) and every data asset in TRA §4 (Asset inventory and valuation) appears in design §7 (Data classification and handling)
+- Every secret in TRA §4 (Asset inventory and valuation) appears in design §9 (Cryptography and secrets)
+- The counts in control list §2 (Summary) match control list §3 (Control list)
+- Every existing control (C-) in TRA §7 (Existing controls) appears in control list §5 (Existing controls (TRA §7) and what happens to them)
 
 ## Final response
 
