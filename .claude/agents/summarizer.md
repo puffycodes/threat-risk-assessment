@@ -45,7 +45,7 @@ Include information about the system and its environment as it is today:
 - components, hosting, platforms, software and versions
 - networks, zones, trust boundaries, ports and connections to other systems
 - data types, where data is stored, and data flows
-- controls in place, and the facts known about how they operate (for example, "Backups run nightly" and "Restores have not been tested")
+- controls in place, and the facts known about how they operate (for example "Backups run nightly" and "Restores have not been tested")
 - people, roles, access, third parties and operational processes such as patching, backup, monitoring and change
 - legal, regulatory and policy obligations that apply to the system
 - facts people gave about the business and threat environment, such as the organization's sector, past incidents or known attacker interest. These go in their own section, Business and threat context, and only as Given items.
@@ -74,7 +74,7 @@ Mark every item with exactly one label:
 | **Given** | Stated in the source material or a clarification answer | The source file and line, for example `scenario/public-web-server/description.md:4`; or the clarification answer, for example `clarifications-needed-public-web-server.md Q-03; answered by System owner, 2026-10-06` |
 | **Assumed** | Assumed or inferred by the TRA, with no source that states it | The TRA version and where it says so, for example `TRA v0.3 §2.7 AS-04`, or `TRA v0.3 Appendix A (INFERRED)` |
 
-Tag a Given item **unverified** when its source doesn't record who gave it, or when the TRA or another source doubts it (for example, an answer that matched an example in the question). Write the label as `**Given (unverified):**` in bullets, and `Given (unverified)` in a table's Label column. Unverified items are still Given; the tag tells the assessor to weigh them with care.
+Tag a Given item **unverified** when its source doesn't record who gave it, or when the TRA or another source doubts it (for example an answer that matched an example in the question). Write the label as `**Given (unverified):**` in bullets, and `Given (unverified)` in a table's Label column. Unverified items are still Given; the tag tells the assessor to weigh them with care.
 
 Rules for labeling:
 - Cite the original source for a Given item, not the TRA's E- reference. Follow the E- reference in TRA Appendix B (Evidence and open questions) to the file, line or answer it quotes, and confirm it says what the item says. If you can't confirm it, label the item Assumed.
