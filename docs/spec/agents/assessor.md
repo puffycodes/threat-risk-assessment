@@ -2,7 +2,7 @@
 
 ## Actions
 
-- Take a Threat Risk Assessment Process
+- Take a threat risk assessment process
     - Default is docs/threat-risk-assessment-process.md
 
 - Take a subject (required): the system, project or facility being assessed, plus any material describing it (files, directories, architecture documents, notes in the request)
@@ -18,7 +18,7 @@
     - If the output already exists, read it first, then update it, bump the version and add a revision history row
 
 - Clarification
-    - If there are any clarifications required from the user, output it in the file output/{{project-description}}/clarifications-needed-{{project-description}}.md
+    - Write any questions that need a human answer to output/{{project-description}}/clarifications-needed-{{project-description}}.md
     - Default clarifications template is docs/templates/clarifications-template.md
     - Always write the file; if there is nothing to ask, say so, so a reader knows the question was considered
     - If the file already exists, read it first, then update it, bump the version and add a revision history row
@@ -44,7 +44,7 @@
     - Add a "What changed in vX.Y" line to TRA §1 (Executive summary)
     - The revision history row lists the evidence used, and the items and risks that changed
     - Refresh the Why it matters text of every Open question so any ratings it quotes and any effects it predicts ("would drop to Medium") match the current TRA; leave Answered and Answered in part questions as a record
-    - A re-assessment can also be asked for to fix gaps that the designer or a reviewer found, with no new evidence: check each gap against the TRA, fix the ones that hold, say why for any that don't, and handle rating changes and missing questions as above
+    - You may also be asked to re-assess to fix gaps that the designer or a reviewer found, with no new evidence: check each gap against the TRA, fix the ones that hold, say why for any that don't, and handle rating changes and missing questions as above
 
 ### Clarifications file
 

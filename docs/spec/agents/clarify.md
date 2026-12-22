@@ -7,11 +7,11 @@ Built as a Claude Code skill (`/clarify`), not a subagent: subagents run in the 
 ## Actions
 
 - Take a subject
-    - Given as the skill's argument, e.g. `/clarify public-web-server`
-    - Accept the slug or the subject's name; turn a name into its slug (e.g. `public web server` → `public-web-server`)
-    - If none is given, use the only subject under output/ that has a clarifications file; if there are several, or the name matches none, list them and ask which one
-    - Optionally narrow to specific questions, e.g. `/clarify public-web-server Q-17 Q-22`
-    - Optionally review the browser's pending submissions instead of interviewing, e.g. `/clarify public-web-server --review-submissions` (see Reviewing submissions)
+    - Given as the skill's argument, e.g., `/clarify public-web-server`
+    - Accept the slug or the subject's name; turn a name into its slug (e.g., `public web server` → `public-web-server`)
+    - If none is given, use the only subject under output/ that has a clarifications file. If there are several, or a given name matches none of them, list them and ask which one
+    - Optionally narrow to specific questions, e.g., `/clarify public-web-server Q-17 Q-22`
+    - Optionally review the browser's pending submissions instead of interviewing, e.g., `/clarify public-web-server --review-submissions` (see Reviewing submissions)
 
 - Take the clarifications file
     - Default is output/{{project-description}}/clarifications-needed-{{project-description}}.md
@@ -63,7 +63,7 @@ Built as a Claude Code skill (`/clarify`), not a subagent: subagents run in the 
 - "Don't know" or a skip leaves Answer blank; list these in the summary
 - Don't record secrets: passwords, keys, tokens or full card numbers. Warn the user and record only that the item exists
 - If an answer contradicts another answer, an answer in a pending submission, or a fact already in the TRA, point it out and ask which is right
-- When the user corrects a pending answer, note it in the answer, e.g. "Corrects the pending answer in answers-20261008-150512.md", so the assessor knows which is later even when both are dated the same day
+- When the user corrects a pending answer, note it in the answer, e.g., "Corrects the pending answer in answers-20261008-150512.md", so the assessor knows which is later even when both are dated the same day
 
 ### What not to change
 
@@ -87,9 +87,9 @@ With `--review-submissions`, review the pending submissions instead of interview
 - For each pending submission, oldest first, check its answers and report:
     - Answers that contradict each other, an answer in another pending submission, an answer in the clarifications file, or a fact in the TRA
     - Answers that seem to contain secrets: passwords, keys, tokens or full card numbers
-    - Answers too vague to change a rating, e.g. "Apache" with no version, with the follow-up to ask
+    - Answers too vague to change a rating, e.g., "Apache" with no version, with the follow-up to ask
     - Answers to questions that are no longer Open
-- For each point, suggest who should confirm it (name the role, e.g. System owner) and how: correct it with `/clarify`, or withdraw the submission in the browser
+- For each point, suggest who should confirm it (name the role, e.g., System owner) and how: correct it with `/clarify`, or withdraw the submission in the browser
 - If there are no pending submissions, say so and stop
 
 ## Clarifications file fields
@@ -105,7 +105,7 @@ The assessor reads these and cites them with the evidence.
 
 - Questions answered, with Q- IDs
 - Questions skipped or answered "Don't know", with Q- IDs and a suggested role to ask
-- Questions still open in total
+- Number of questions still open
 - Any contradictions or withheld secrets raised during the interview
 - Questions not asked because a pending submission answers them, with Q- IDs
 - Pending answers the user added to or corrected, with Q- IDs and the submission file

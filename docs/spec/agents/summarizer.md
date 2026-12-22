@@ -26,7 +26,7 @@
     - If there is no TRA for the subject, stop and say so; don't assess the subject
 - Also read:
     - output/{{project-description}}/clarifications-needed-{{project-description}}.md, if it exists
-    - the source material the TRA cites as evidence in TRA Appendix B (Evidence and open questions), such as scenario/{{project-description}}/description.md
+    - the source material cited as evidence in TRA Appendix B (Evidence and open questions), such as scenario/{{project-description}}/description.md
 - Don't read the security design or the security control list; they hold recommendations, not the system as it is
 
 - Create a system description from them
@@ -126,7 +126,7 @@
 - Every item passes the "would this still be true if nobody had assessed the system?" test
 - No item comes from a public source the TRA consulted
 - Business and threat context holds only Given items, and none of the TRA's threat analysis
-- Given items with no recorded source person, or that a source doubts, are tagged unverified
+- Given items whose source doesn't record who gave them, or that a source doubts, are tagged unverified
 - The Item counts table matches the items in each section, and its totals add up
 
 ## Final response

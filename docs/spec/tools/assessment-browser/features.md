@@ -2,7 +2,7 @@
 
 ## Purpose
 
-- Allow a user to browse the threat risk assessment and other related information on a web browser.
+- Allow a user to browse the threat risk assessment and other related information in a web browser.
 - Allow a user to answer clarification questions; see clarification-submission.md.
 
 ## Requirements

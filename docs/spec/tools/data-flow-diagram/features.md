@@ -2,7 +2,7 @@
 
 ## Purpose
 
-- Show how data moves between people, the agents and skill, the files on disk and the assessment browser, and which flows leave the machine.
+- Show how data moves between people, the agents and the skill, the files on disk and the assessment browser, and which flows leave the machine.
 - Give the workspace's own TRA-style view of itself: what holds subject data, who can reach it, and what protects it.
 
 ## Requirements

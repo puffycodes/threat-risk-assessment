@@ -29,7 +29,7 @@
 - 6. Data flows (F-): from, to, protocol and port, data, controls; everything not listed is denied
 - 7. Data classification and handling: each data type and data asset, with classification, where stored, protection at rest and in transit, retention, owner, controls
 - 8. Identity and access: each group of people or kind of account (including service accounts and API keys), with what it authenticates to, method, access granted, provisioning and review, controls
-- 9. Cryptography and secrets: where encryption is used (protocol, keys or certificates, renewal), and every secret in TRA §4 (Asset inventory and valuation) (where stored, who or what can read it, rotation)
+- 9. Cryptography and secrets: where encryption is used (protocol, keys or certificates, renewal), and every secret in TRA §4 (Asset inventory and valuation), with where it is stored, who or what can read it, and its rotation
 - 10. Logging and monitoring: each log source, with events logged, destination, retention, alerts, who reviews them, controls
 - 11. Component design: one subsection per component, each listing its controls (SC-) and the risks (R-) it treats; refers to design §7 (Data classification and handling), design §8 (Identity and access), design §9 (Cryptography and secrets) and design §10 (Logging and monitoring) instead of repeating them
 - 12. Design decisions (DD-): options considered, recommendation, rationale, decision owner
@@ -85,7 +85,7 @@
 - In design §7 (Data classification and handling), design §8 (Identity and access), design §9 (Cryptography and secrets) and design §10 (Logging and monitoring), each value is the current state with a citation, a recommendation marked (R), or TBD with the open question number (Q-)
 - If the TRA lists an item (such as a secret or a data type) that TRA §9 (Risk treatment plan) doesn't cover, still list it, say it has no treatment, and report it as a gap in the TRA
 - Use TBD for owners and anything else that can't be determined
-- List design choices that depend on unanswered clarification questions in design §14 (Open design questions)
+- In design §14 (Open design questions), list the design choices that depend on unanswered clarification questions
 - Set Status to Draft and the date to today
 - Leave approver fields blank for humans
 - Don't modify the TRA, the clarifications file, the process or the templates
