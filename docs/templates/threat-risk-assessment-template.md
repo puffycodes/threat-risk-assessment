@@ -143,7 +143,7 @@ Risk score = Likelihood × Impact.
 
 ## 4. Asset inventory and valuation
 
-> Rate each CIA attribute 1–5 using the impact scale in 3.3.
+> Rate each CIA attribute 1–5 using the impact scale in TRA §3.3 (Impact scale).
 
 | ID | Asset | Type | Owner | Confidentiality | Integrity | Availability | Overall value |
 |---|---|---|---|---|---|---|---|
@@ -195,7 +195,7 @@ Risk score = Likelihood × Impact.
 
 ## 8. Risk analysis and register
 
-> One row per threat–vulnerability–asset scenario. Likelihood and impact reflect the existing controls in section 7.
+> One row per threat–vulnerability–asset scenario. Likelihood and impact reflect the existing controls in TRA §7 (Existing controls).
 
 | Risk ID | Risk scenario | Asset(s) | Threat | Vulnerability | Existing controls | L | I | Score | Rating | Risk owner |
 |---|---|---|---|---|---|---|---|---|---|---|

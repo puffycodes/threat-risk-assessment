@@ -27,13 +27,13 @@
 
 ## 1. Purpose and basis
 
-[What this design is for. State that it is a **target** design derived from the TRA's treatment plan, not a description of the system as built. Name the TRA and clarifications versions it is based on, and the scope it covers (TRA §2.2).]
+[What this design is for. State that it is a **target** design derived from TRA §9 (Risk treatment plan), not a description of the system as built. Name the TRA and clarifications versions it is based on, and the scope it covers, from TRA §2.2 (In scope).]
 
 ---
 
 ## 2. Design principles
 
-> Derive each principle from the main drivers in the TRA: the highest-rated risks, the legal and regulatory requirements (§2.6), and recurring vulnerabilities.
+> Derive each principle from the main drivers in the TRA: the highest-rated risks, the requirements in TRA §2.6 (Legal, regulatory and policy requirements), and recurring vulnerabilities.
 
 | ID | Principle | Why (TRA reference) |
 |---|---|---|
@@ -73,7 +73,7 @@
                        [Admin jump host SC-01, SC-02] (recommended)
 ```
 
-[Notes on the diagram: which zones or elements are recommendations, and any that depend on open design questions (§14).]
+[Notes on the diagram: which zones or elements are recommendations, and any that depend on the open design questions in design §14 (Open design questions).]
 
 ---
 
@@ -103,11 +103,11 @@
 
 ---
 
-> Sections 7 to 10 describe the design across all components. In each cell, give the current state with a citation, a recommendation marked "(R)", or "TBD (Q-nn)" when it depends on an open question. Don't invent values. Where the TRA lists an item but its treatment plan doesn't cover it, say so in the row and report it as a gap in the TRA.
+> Design §7 (Data classification and handling), design §8 (Identity and access), design §9 (Cryptography and secrets) and design §10 (Logging and monitoring) are the four cross-cutting sections: they describe the design across all components. In each cell, give the current state with a citation, a recommendation marked "(R)", or "TBD (Q-nn)" when it depends on an open question. Don't invent values. Where the TRA lists an item but TRA §9 (Risk treatment plan) doesn't cover it, say so in the row and report it as a gap in the TRA.
 
 ## 7. Data classification and handling
 
-> One row per data type in TRA §2.2 and the data assets in TRA §4. Take the classification from the asset's confidentiality rating, or from the organization's scheme if the TRA gives one.
+> One row per data type in TRA §2.2 (In scope) and per data asset in TRA §4 (Asset inventory and valuation). Take the classification from the asset's confidentiality rating, or from the organization's scheme if the TRA gives one.
 
 | Data | Asset | Classification | Where stored | At rest | In transit | Retention | Owner | Controls |
 |---|---|---|---|---|---|---|---|---|
@@ -128,7 +128,7 @@
 
 ## 9. Cryptography and secrets
 
-> List every secret in the TRA's assets, including those with no treatment in the TRA.
+> List every secret in TRA §4 (Asset inventory and valuation), including those with no treatment in the TRA.
 
 | Where encryption is used | Protocol or algorithm | Keys or certificates | Renewal or rotation | Controls |
 |---|---|---|---|---|
@@ -142,7 +142,7 @@
 
 ## 10. Logging and monitoring
 
-> One row per log source. Take the retention from a compliance requirement only if the TRA says the framework applies (§2.6).
+> One row per log source. Take the retention from a compliance requirement only if TRA §2.6 (Legal, regulatory and policy requirements) says the framework applies.
 
 | Source | Events logged | Destination | Retention | Alerts | Reviewed by | Controls |
 |---|---|---|---|---|---|---|
@@ -152,7 +152,7 @@
 
 ## 11. Component design
 
-> One subsection per component or area. Each ends with the controls it implements and the TRA risks it treats. Don't repeat what sections 7 to 10 already say; refer to them.
+> One subsection per component or area. Each ends with the controls it implements and the TRA risks it treats. Don't repeat what the four cross-cutting sections already say; refer to them.
 
 ### 11.1 [Component, e.g., Internet boundary]
 
@@ -189,7 +189,7 @@
 
 ## 13. Residual risk if implemented
 
-> Take this from TRA §9 and §10. Do not re-score.
+> Take this from TRA §9 (Risk treatment plan) and TRA §10 (Residual risk summary). Do not re-score.
 
 [Overall residual risk from the TRA, whether it is within tolerance, and any conditions it depends on (e.g., DD-01 decided, Q-04 answered).]
 
