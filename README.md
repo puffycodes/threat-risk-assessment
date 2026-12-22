@@ -256,12 +256,12 @@ Open the subject to see the risk matrix and register, then go through the TRA, d
 1. Follows the 11 process steps in order: scope → assets → threats → vulnerabilities → controls → likelihood → impact → risk rating → treatment → report → monitoring.
 2. Fills in the TRA template and the clarifications template, keeping all of their sections, numbering, table columns and field names.
 3. Scores each risk as Likelihood × Impact on the template's 5 × 5 matrix: Low 1–4, Medium 5–9, High 10–15, Critical 16–25.
-4. Writes every unanswerable question twice: in Appendix B of the TRA and in the clarifications file, with matching Q- numbers.
+4. Writes every unanswerable question twice: in TRA Appendix B (Evidence and open questions) and in the clarifications file, with matching Q- numbers.
 5. Checks itself before finishing:
    - no placeholders are left
    - every risk appears in the treatment plan
    - the counts in the summaries match the risk register
-   - Appendix B matches the clarifications file
+   - TRA Appendix B (Evidence and open questions) matches the clarifications file
    - every claim about threat activity behind a likelihood cites a source
    - risks that share an event give it the same likelihood, or explain why not
    - every SE- and AS- ID it cites exists
@@ -270,15 +270,15 @@ Open the subject to see the risk matrix and register, then go through the TRA, d
 ### How it treats evidence
 
 - Facts must come from the source material or the clarification answers, cited by file and line or question number.
-- Anything else is an **assumption**. Assumptions are recorded in §2.7 and numbered AS-01, AS-02 and so on, and marked `(assumed, AS-nn)` in tables.
+- Anything else is an **assumption**. Assumptions are recorded in TRA §2.7 (Assumptions and constraints) and numbered AS-01, AS-02 and so on, and marked `(assumed, AS-nn)` in tables.
 - Ratings are conservative. A control with no evidence is rated `Partial` or `Ineffective`, never `Effective`.
 - Likelihoods are argued from evidence:
   - A claim about threat activity, such as "phishing is common against this sector", needs a source: threat intelligence, incident history or a clarification answer. Without one, the likelihood rests on the system's own exposure and controls.
   - The organization's sector or profile is never guessed from clues such as a job title; if it matters, it becomes a clarification question.
-  - An event shared by several risks, such as a stolen admin password, gets the same likelihood in each, or the rationale explains why not. Each one is listed in the Shared events table in §8 (SE-1, SE-2 and so on), and the risks that depend on it cite it.
+  - An event shared by several risks, such as a stolen admin password, gets the same likelihood in each, or the rationale explains why not. Each one is listed in the Shared events table in TRA §8 (Risk analysis and register), numbered SE-1, SE-2 and so on, and the risks that depend on it cite it.
   - Where one way in leads to outcomes with different impacts, they are scored as separate risks, or the rationale explains why the worst outcome is as likely as the easiest way in.
 - A system description from the summarizer is read by its labels: Given items are evidence, Given (unverified) items are rated conservatively, and Assumed items stay assumptions. Its Unknowns become clarification questions, and for each of its Inconsistencies the TRA records which version it used and why.
-- In the treatment plan (§9), a risk's target date is when all of its actions are due, so its residual rating applies from then. The actions are numbered, and one due earlier or recurring carries its own date or interval, such as "(by 2026-10-23)" or "then yearly". The designer takes each control's target date from these.
+- In TRA §9 (Risk treatment plan), a risk's target date is when all of its actions are due, so its residual rating applies from then. The actions are numbered, and one due earlier or recurring carries its own date or interval, such as "(by 2026-10-23)" or "then yearly". The designer takes each control's target date from these.
 - Owners, approvers, signatures and risk acceptance are left blank or `TBD` for humans to complete.
 
 ### Re-assessment
@@ -286,9 +286,9 @@ Open the subject to see the risk matrix and register, then go through the TRA, d
 Ask for a re-assessment whenever the scenario or the clarification answers change, including when answers are submitted in the assessment browser. The assessor reads the existing TRA and clarifications file and works out what is new. It then:
 
 - copies the answers from pending browser submissions into the clarifications file, oldest first, with who answered and when, and marks each submission `Used in TRA version X.Y` (see below)
-- records each new answer in Appendix B with an E- ID, quoting it with who answered and when
+- records each new answer in TRA Appendix B (Evidence and open questions) with an E- ID, quoting it with who answered and when
 - updates the affected sections and re-scores the affected risks
-- explains every rating change in the §8 rating history and in a "What changed" line in the executive summary
+- explains every rating change in the Rating history table in TRA §8 (Risk analysis and register) and in a "What changed" line in TRA §1 (Executive summary)
 - marks the answers it used as `Answered` or `Answered in part`, and adds follow-up questions for what is still missing
 - refreshes the "Why it matters" text of the remaining open questions, so the ratings they quote stay current
 - bumps the version of both files
@@ -479,7 +479,7 @@ Each question in `clarifications-needed-<slug>.md` looks like this (the full lay
 - **Start with the questions near the top.** They are the most likely to change a rating; the "Why it matters" line says how.
 - **Partial answers are fine.** The agent uses what you give, marks the question "Answered in part", and adds a follow-up question for the rest.
 - **Be specific.** "Apache 2.4.62 on Ubuntu 24.04" lets the agent check for known vulnerabilities; "Apache" does not.
-- **Don't delete or renumber questions.** Appendix B in the TRA uses the same numbers.
+- **Don't delete or renumber questions.** TRA Appendix B (Evidence and open questions) uses the same numbers.
 
 When you've answered a batch, ask for a re-assessment.
 
@@ -516,9 +516,9 @@ The browser reads the documents as the templates lay them out. If a page looks w
 | Feature | Needs |
 |---|---|
 | Version, status and date | A `Field \| Value` table with `Version`, `Status` and `Date` (or `Assessment date`) rows |
-| Risk register and matrix | In the TRA, a table whose first column is `Risk ID` with `L`, `I`, `Score` and `Rating` columns (§8) |
-| Ratings after treatment | A `Risk ID` table with `Residual L`, `Residual I`, `Residual score` and `Residual rating` columns (§9) |
-| Matrix colours | A table whose first heading contains `Likelihood`, with cells such as `15 H` (§3.4) |
+| Risk register and matrix | In the TRA, a table whose first column is `Risk ID` with `L`, `I`, `Score` and `Rating` columns (TRA §8) |
+| Ratings after treatment | A `Risk ID` table with `Residual L`, `Residual I`, `Residual score` and `Residual rating` columns (TRA §9) |
+| Matrix colours | A table whose first heading contains `Likelihood`, with cells such as `15 H` (TRA §3.4) |
 | Questions | In the clarifications file (`clarifications-template.md`), `### Q-nn: Title` headings followed by `- **Status:**`, `- **Answer:**` and other `- **Field:**` lines. `/clarify` reads the same layout. |
 | ID links | An ID is defined by a table row whose first cell starts with it, a heading that starts with it (`### Q-01: ...`), or a list item that starts with it in bold (`- **AS-01:** ...`) |
 | Document type | The file names shown in [Repository layout](#repository-layout); other `.md` files are shown under their own name |
