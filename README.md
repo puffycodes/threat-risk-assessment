@@ -1,6 +1,20 @@
 # Threat Risk Assessment Workspace
 
-A workspace for producing threat risk assessments (TRAs), and the security designs that follow from them, with three Claude Code agents and one skill:
+A threat risk assessment (TRA) is often done once, filed away, and out of date as soon as the system changes. This project makes it a repeatable process instead. From a short description of a system, a set of Claude Code agents drafts the assessment, tracks the questions that need human answers, and turns the results into a security design and a list of controls.
+
+Compared with a one-off TRA:
+
+- **It stays current.** When the system changes or a question is answered, you re-assess instead of starting again. The rating history records which risks moved and why.
+- **It's consistent.** Every assessment follows the same 11-step process, templates and risk matrix, so results are easier to compare.
+- **Facts and assumptions are kept apart.** Facts cite their source, assumptions are numbered and labelled, and a control with no evidence is never rated effective.
+- **Unknowns get followed up.** Gaps become tracked questions, and each answer feeds into the next re-assessment.
+- **It goes beyond the report.** The assessment leads to a target security design and a control list with priorities, target dates and verification steps.
+- **It's traceable.** Stable IDs link the evidence, risks and controls, so you can trace each control back to the risks it treats.
+- **It's reusable.** You can swap in your own process and templates, and export the agents as skills for tools such as Cursor and GitHub Copilot.
+
+The agents do the drafting and record-keeping, while people stay in charge of the decisions: answering questions, reviewing results, assigning owners and accepting risks.
+
+The workspace has three agents and one skill:
 
 | Agent / skill | What it does | Input | Output |
 |---|---|---|---|
