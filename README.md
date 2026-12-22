@@ -5,9 +5,9 @@ A workspace for producing threat risk assessments (TRAs), and the security desig
 | Agent / skill | What it does | Input | Output |
 |---|---|---|---|
 | `assessor` | Runs the TRA process against a subject and writes the assessment. Questions it can't answer go into a clarifications file. | A scenario (description of the system) | TRA + clarifications file |
-| `designer` | Turns a completed TRA into a target security design and a traceable list of security controls | The TRA (+ clarifications file) | Security design + security control list |
-| `summarizer` | Summarizes the assessment so far into a description of the system (design, controls, data flows), with no risk assessment in it. Marks each item as given or assumed, and can be fed back to the assessor | The TRA (+ clarifications file) | System description |
-| `/clarify` (skill) | Interviews you to answer the open clarification questions, and writes your answers into the clarifications file | The clarifications file | Updated clarifications file |
+| `designer` | Turns a completed TRA into a target security design and a traceable list of security controls. | The TRA (+ clarifications file) | Security design + security control list |
+| `summarizer` | Summarizes the assessment so far into a description of the system (design, controls, data flows), with no risk assessment in it. Marks each item as given or assumed, and can be fed back to the assessor. | The TRA (+ clarifications file) | System description |
+| `/clarify` (skill) | Interviews you to answer the open clarification questions, and writes your answers into the clarifications file. | The clarifications file | Updated clarifications file |
 
 To read the results, the [assessment browser](#browsing-the-assessments) shows every subject's documents in a web browser. It's a small local web server and doesn't use any agent or skill.
 
@@ -213,7 +213,7 @@ Claude interviews you, most important questions first, and saves your answers wi
 do a re-assessment for scenario/public-web-server
 ```
 
-The TRA version goes up. A revision-history row and a "What changed" line in the executive summary list which answers were used and which risks moved.
+The TRA version goes up. A revision history row and a "What changed" line in the executive summary list which answers were used and which risks moved.
 
 **5. Design.**
 
@@ -242,7 +242,7 @@ Open the subject to see the risk matrix and register, then go through the TRA, d
 | Input | Default |
 |---|---|
 | Process | `docs/threat-risk-assessment-process.md` |
-| Template | `docs/templates/threat-risk-assessment-template.md` |
+| TRA template | `docs/templates/threat-risk-assessment-template.md` |
 | Clarifications template | `docs/templates/clarifications-template.md` |
 | Subject | Required: a scenario folder or file, a codebase, architecture docs, or notes in the request |
 | Output | `output/<slug>/threat-risk-assessment-<slug>.md` |
@@ -255,12 +255,12 @@ Open the subject to see the risk matrix and register, then go through the TRA, d
 
 1. Follows the 11 process steps in order: scope → assets → threats → vulnerabilities → controls → likelihood → impact → risk rating → treatment → report → monitoring.
 2. Fills in the TRA template and the clarifications template, keeping all of their sections, numbering, table columns and field names.
-3. Scores each risk as Likelihood × Impact on the template's 5 × 5 matrix: Low 1–4, Medium 5–9, High 10–15, Critical 16–25.
+3. Scores each risk as Likelihood × Impact on the 5 × 5 matrix in TRA §3.4 (Risk matrix): Low 1–4, Medium 5–9, High 10–15, Critical 16–25.
 4. Writes every unanswerable question twice: in TRA Appendix B (Evidence and open questions) and in the clarifications file, with matching Q- numbers.
 5. Checks itself before finishing:
    - no placeholders are left
-   - every risk appears in the treatment plan
-   - the counts in the summaries match the risk register
+   - every risk appears in TRA §9 (Risk treatment plan)
+   - the counts in TRA §1 (Executive summary) and TRA §10 (Residual risk summary) match the risk register in TRA §8 (Risk analysis and register)
    - TRA Appendix B (Evidence and open questions) matches the clarifications file
    - every claim about threat activity behind a likelihood cites a source
    - risks that share an event give it the same likelihood, or explain why not
@@ -349,15 +349,15 @@ The designer needs a finished TRA. If there's no TRA for the subject, it stops a
 | Compliance reference | Only for frameworks the TRA says apply, such as PCI DSS |
 | Verification | The evidence or test that shows the control works |
 
-The control list also has a risk-coverage table, a table showing what happens to each existing control, and the dependencies between controls.
+The control list also has a risk coverage table, a table showing what happens to each existing control, and the dependencies between controls.
 
 ### Rules worth knowing
 
 - **It derives; it doesn't assess.** It never adds or re-scores risks. If it finds a gap in the TRA, it tells you to re-assess.
 - **Every risk gets a control, or a reported gap.** Each TRA risk is treated by at least one control. A risk whose treatment plan row has no action, such as one accepted with nothing to do, shows `None` in the risk coverage table and is reported as a gap in the TRA, rather than given a control the TRA didn't recommend.
 - **SC- IDs are stable.** They are never renumbered or reused, and a dropped control is marked `Retired`. That makes the control list safe to track in a ticketing system.
-- **Compliance differences are flagged, not hidden.** If a requirement is stricter than the TRA (for example, PCI DSS requiring firewall reviews every six months when the TRA says yearly), both figures are shown in the control after "DIFFERENCE:", and the control is listed in section 1 of the control list. The TRA is left unchanged; fix it at the next re-assessment.
-- **Conditional controls are marked.** A control that may already be met once an open question is answered, such as a claimed control the TRA doesn't credit until someone confirms it, is written as evidence collection and listed in section 1.
+- **Compliance differences are flagged, not hidden.** If a requirement is stricter than the TRA (for example PCI DSS requiring firewall reviews every six months when the TRA says yearly), both figures are shown in the control after "DIFFERENCE:", and the control is listed in control list §1 (How to read this list). The TRA is left unchanged; fix it at the next re-assessment.
+- **Conditional controls are marked.** A control that may already be met once an open question is answered, such as a claimed control the TRA doesn't credit until someone confirms it, is written as evidence collection and listed in control list §1 (How to read this list).
 
 ---
 
@@ -392,7 +392,7 @@ It doesn't read the security design or the control list: they hold recommendatio
 
 ### Output
 
-A description of the system as it is, laid out like a scenario file: one item per line, covering components, network and zones, technology, data and data flows, controls in place, people and access, operations, obligations, business and threat context, unknowns and inconsistencies. Every item is labelled and cites its source:
+A description of the system as it is, laid out like a scenario file: one item per line, covering components, network and zones, technology, data and data flows, controls in place, people and access, operations, obligations, business and threat context, unknowns and inconsistencies. Every item is labeled and cites its source:
 
 | Label | Meaning | Source |
 |---|---|---|
@@ -419,7 +419,7 @@ copy output/public-web-server/system-summary-public-web-server-v0.2.md
 do a threat risk assessment for scenario/public-web-server-detail
 ```
 
-The new folder name gives the assessment its own slug, so it writes to `output/public-web-server-detail/` and leaves the original TRA alone. The assessor recognises the summary and treats each item by its label (see [How it treats evidence](#how-it-treats-evidence)). The summary's citations still point at the original subject's files, so they stay traceable, but line numbers can drift if those files change later.
+The new folder name gives the assessment its own slug, so it writes to `output/public-web-server-detail/` and leaves the original TRA alone. The assessor recognizes the summary and treats each item by its label (see [How it treats evidence](#how-it-treats-evidence)). The summary's citations still point at the original subject's files, so they stay traceable, but line numbers can drift if those files change later.
 
 The new subject gets its own clarifications file. Answers given there, for example with `/clarify public-web-server-detail`, apply only to the new subject: the original TRA doesn't receive them unless you answer its questions too.
 
@@ -441,18 +441,18 @@ Claude asks who is answering, then goes through the open questions, most importa
 
 If an answer contradicts an earlier answer or a fact in the TRA, Claude quotes both and asks which is right before saving. If you confirm that something has changed since, for example a control added after the TRA was written, the answer says so. The earlier statement isn't edited, so the record shows both.
 
-The assessor takes answers at face value. If an answer would lower a rating and it overturns what someone else said, such as the System owner, have that person confirm it, or supply evidence like a configuration export or a log sample, before you re-assess. The interview never changes a question's status, never re-assesses, and never records secrets such as passwords or full card numbers. It is a skill rather than an agent because it needs to ask you questions as it goes, and agents run in the background.
+The assessor takes answers at face value. If an answer would lower a rating and it overturns what someone else said, such as the System owner, have that person confirm it, or supply evidence such as a configuration export or a log sample, before you re-assess. The interview never changes a question's status, never re-assesses, and never records secrets such as passwords or full card numbers. It is a skill rather than an agent because it needs to ask you questions as it goes, and agents run in the background.
 
 If a question already has an answer in the file that no re-assessment has used yet, the interview shows it and asks whether to keep it, replace it or add to it. An addition is written below the existing answer as a **Further answer**, with its own Answered by and Answered on.
 
-If someone has answered a question in the assessment browser and the answer is still pending, the interview shows that answer and asks whether to keep it (the question is skipped), add to it, or correct it. To check pending answers without answering anything, run `/clarify <subject> --review-submissions`. It reports contradictions, possible secrets and answers too vague to change a rating, and writes nothing.
+If someone has answered a question in the assessment browser and the answer is still pending, the interview shows that answer and asks whether to keep it (the question is skipped), add to it or correct it. To check pending answers without answering anything, run `/clarify <subject> --review-submissions`. It reports contradictions, possible secrets and answers too vague to change a rating, and writes nothing.
 
 ### In the assessment browser
 
 For people who don't use Claude Code. Start the [assessment browser](#browsing-the-assessments), open the subject's **Questions** tab and choose **Answer clarification questions**.
 
 - Enter who is answering (name or role). It is recorded with every answer.
-- For each Open question, write an answer, choose **Don't know**, or **Skip** it. Answers already given, in the clarifications file or in a pending submission, are shown so you don't answer twice.
+- For each Open question, write an answer, choose **Don't know** or **Skip** it. Answers already given, in the clarifications file or in a pending submission, are shown so you don't answer twice.
 - Your answers are saved as a draft while you type (`output/<subject>/answers/draft.md`), so you can close the browser and continue later.
 - **Save** also marks a point to come back to. **Cancel** asks for confirmation, then forgets every change since you last clicked Save, and the draft goes back to that save. If you never clicked Save, Cancel clears the draft.
 - **Review and submit** shows what you answered, marked "Don't know" and skipped, then writes a new file, `output/<subject>/answers/answers-<YYYYMMDD-HHMMSS>.md`, and clears the draft. An earlier submission is never overwritten. A question marked Answer but left empty counts as skipped.
@@ -500,14 +500,14 @@ It opens http://127.0.0.1:8765/ in your browser. Use `--port <n>` to pick anothe
 What it shows:
 
 - **Subjects:** every folder under `scenario/` or `output/`, with the TRA version, risk counts and open questions.
-- **Overview** for a subject: risk counts before and after treatment, a risk matrix (current or after treatment), a risk register you can sort and filter, and the list of documents. The matrix uses the bands from the TRA's own §3.4 risk matrix.
+- **Overview** for a subject: risk counts before and after treatment, a risk matrix (current or after treatment), a risk register you can sort and filter, and the list of documents. The matrix uses the bands in the TRA's own risk matrix, TRA §3.4 (Risk matrix).
 - **Questions:** the clarification questions, filtered by status. *Answered, not yet assessed* means the question has an answer, in the file or in a pending submission, that no re-assessment has used yet. From here you can also [answer the questions](#in-the-assessment-browser), and see and withdraw submissions.
 - **Documents:** each document rendered, with a table of contents. Every ID (R-, A-, T-, V-, C-, AS-, E-, Q-, SC-, DP-, F-, DD-, SE-) links to where it's defined, in whichever document defines it, and shows the definition when you hover over it. File references such as `clarifications-needed-<subject>.md:52` open the source at that line. *Source* shows the Markdown with line numbers.
 - **Search** across all of a subject's documents.
 
 The page reloads documents when they change on disk, so you can leave it open while an agent works.
 
-The server listens on 127.0.0.1 only, so other machines can't reach it. It serves only the `.md` files under `scenario/` and `output/`, and the pages load nothing from the Internet. The only files it writes are answer drafts and submissions in `output/<subject>/answers/`. It accepts those writes only from its own page, so another website open in the same browser can't send answers. If you restart the server, reload the page before saving.
+The server listens on 127.0.0.1 only, so other machines can't reach it. It serves only the `.md` files under `scenario/` and `output/`, and the pages load nothing from the internet. The only files it writes are answer drafts and submissions in `output/<subject>/answers/`. It accepts those writes only from its own page, so another website open in the same browser can't send answers. If you restart the server, reload the page before saving.
 
 ### What it relies on
 
@@ -518,7 +518,7 @@ The browser reads the documents as the templates lay them out. If a page looks w
 | Version, status and date | A `Field \| Value` table with `Version`, `Status` and `Date` (or `Assessment date`) rows |
 | Risk register and matrix | In the TRA, a table whose first column is `Risk ID` with `L`, `I`, `Score` and `Rating` columns (TRA §8) |
 | Ratings after treatment | A `Risk ID` table with `Residual L`, `Residual I`, `Residual score` and `Residual rating` columns (TRA §9) |
-| Matrix colours | A table whose first heading contains `Likelihood`, with cells such as `15 H` (TRA §3.4) |
+| Matrix colors | A table whose first heading contains `Likelihood`, with cells such as `15 H` (TRA §3.4) |
 | Questions | In the clarifications file (`clarifications-template.md`), `### Q-nn: Title` headings followed by `- **Status:**`, `- **Answer:**` and other `- **Field:**` lines. `/clarify` reads the same layout. |
 | ID links | An ID is defined by a table row whose first cell starts with it, a heading that starts with it (`### Q-01: ...`), or a list item that starts with it in bold (`- **AS-01:** ...`) |
 | Document type | The file names shown in [Repository layout](#repository-layout); other `.md` files are shown under their own name |
@@ -557,10 +557,10 @@ Every risk traces to its assets, threats, vulnerabilities and existing controls.
 
 Each agent and skill has a **spec** in `docs/spec/agents/`, the short, human-maintained statement of what it must do. The **agent definition** in `.claude/agents/` (or the skill in `.claude/skills/`) is the detailed instruction set built from it.
 
-To change an agent's behaviour:
+To change an agent's behavior:
 
 1. Edit the spec in `docs/spec/agents/<agent>.md`.
-2. Ask Claude Code to rebuild the agent from the spec, for example: `rewrite the agent at docs/spec/agents/assessor.md`.
+2. Ask Claude Code to rebuild the agent from the spec, for example: `rebuild the assessor agent from docs/spec/agents/assessor.md`.
 3. Review the diff and commit both files together.
 
 To change how assessments are done for every subject, edit `docs/threat-risk-assessment-process.md` or the templates in `docs/templates/`. The agents read them on every run and never modify them. If you rename a table column or change how questions are laid out (`clarifications-template.md`), check that the assessment browser and `/clarify` still read them (see [What it relies on](#what-it-relies-on)).
@@ -677,7 +677,7 @@ It checks every target before writing any archive. The archives are reproducible
 ### Releasing a version
 
 1. **Choose the number.** Use the major number for a change that breaks existing outputs, such as a new clarifications layout or ID scheme; the minor number for new rules or sections; and the patch number for wording or converter fixes.
-2. **Tag the commit** with an annotated tag, which records who tagged it, when, and why. The tag goes on `HEAD` unless you name a commit:
+2. **Tag the commit** with an annotated tag, which records who tagged it, when and why. The tag goes on `HEAD` unless you name a commit:
 
    ```
    git tag -a skills-v1.2.0 -m "Skills 1.2.0: <what changed>"

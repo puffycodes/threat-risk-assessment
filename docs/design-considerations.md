@@ -58,7 +58,7 @@ A skill running in the main conversation therefore can't match an agent's tool l
 - `.claude/agents/assessor.md` keeps its frontmatter (`name`, `description`, `tools`, `model`), adds `skills: [assess]`, and its body says only "Follow the assess skill."
 
 Gains:
-- `/assess <subject>` can run in the main conversation, where you can watch it, and go straight on to `/clarify` in the same session.
+- `/assess <subject>` can run in the main conversation, where you can watch it and then go straight on to `/clarify` in the same session.
 - One copy of the procedure, shared by the agent and the slash command.
 - Other agents could load the same rules, such as the ID schemes, instead of repeating them.
 
@@ -67,7 +67,7 @@ Costs and risks:
 - An assessment fills up the main conversation quickly.
 - If the skill could be picked by Claude, the agent and the skill would both match "perform a TRA". `disable-model-invocation: true` avoids that.
 - `docs/spec/agents/assessor.md` would produce two files. The README (layout, "Running the agents", "Changing the agents") and `tools/data-flow-diagram/` would need updating.
-- The procedure's "Final response" section is a report for whoever called the agent. In the main conversation, a different ending suits better.
+- The procedure's "Final response" section is a report for whoever called the agent. In the main conversation, a different ending would suit it better.
 
 **B. The skill starts the agent (the other way round).**
 
@@ -128,9 +128,9 @@ All three use the open Agent Skills format: a folder holding a `SKILL.md`, with 
 1. **No tool limit, anywhere.** In all three environments, the skill runs in the main conversation with whatever tools that environment has. The rule that details of the subject are never sent to external services would rest on the instructions alone. That's the biggest change from running as agents, and it needs stating wherever the skills are used.
 2. **Which model runs them.** The procedures need exact work: Likelihood × Impact arithmetic, consistent IDs, counts that match, and an exact layout, because `/clarify` and the assessment browser parse the file. In Cursor or Copilot, the user's chosen model runs them. A weaker model will drift, and the self-check steps help but don't guarantee the result.
 3. **Context.** Without a separate subagent context, an assessment fills the chat quickly, especially in IDEs with smaller context windows.
-4. **Keeping step with the agents.** The text rewrites rely on the agents' current wording. When an agent changes, the script must fail loudly rather than build a half-converted skill.
+4. **Keeping in step with the agents.** The text rewrites rely on the agents' current wording. When an agent changes, the script must fail loudly rather than build a half-converted skill.
 
-#### How each environment would do
+#### How well each environment would work
 
 | Environment | How well it would work |
 |---|---|
@@ -142,7 +142,7 @@ All three use the open Agent Skills format: a folder holding a `SKILL.md`, with 
 
 - **A new tool, `tools/agent-to-skill/convert.py`.** Python 3 with the standard library only, like `tools/data-flow-diagram/generate.py`.
 - **Source.** It reads `.claude/agents/*.md` and `.claude/skills/clarify/SKILL.md`, and changes neither. This project keeps running the agents exactly as it does now.
-- **One build per environment:** `dist/claude-code/.claude/skills/`, `dist/cursor/.cursor/skills/`, and `dist/copilot/.github/skills/`. Each holds `assessor`, `designer`, `summarizer` and `clarify`, with the process and templates copied into each skill that needs them. Cursor can also read the Claude Code build, but that build carries Claude Code tool names Cursor doesn't have, so a separate neutral build is cleaner.
+- **One build per environment:** `dist/claude-code/.claude/skills/`, `dist/cursor/.cursor/skills/` and `dist/copilot/.github/skills/`. Each holds `assessor`, `designer`, `summarizer` and `clarify`, with the process and templates copied into each skill that needs them. Cursor can also read the Claude Code build, but that build carries Claude Code tool names Cursor doesn't have, so a separate neutral build is cleaner.
 - **Checks.** It fails if any build still has a Claude Code tool name, `$ARGUMENTS` or a `docs/` path, or if a copied file is missing.
 - **Testing.** Before relying on a build, run it once in each environment on one subject, such as `public-web-server`, and compare the output with this project's.
 - **When the agents change.** Run the script again, and update the README for the new environments. The data flow diagram (`docs/project-data-flow.html`) leaves the export out on purpose (decided 2026-11-27).
@@ -166,7 +166,7 @@ All three use the open Agent Skills format: a folder holding a `SKILL.md`, with 
 #### What the current builds show
 
 - **The Cursor and Copilot builds are already nearly generic.** Their skill folders are identical (`diff -r` finds no differences); only the folder they're placed in differs. Both keep only `name` and `description` in the frontmatter, and use plain wording in place of Claude Code tool names.
-- **The `/clarify` slash command is the only host-specific wording left.** It appears 3 times in the assessor and 3 times in clarify (once in its description), including the `(via /clarify)` note clarify writes into the revision history.
+- **The `/clarify` slash command is the only host-specific wording left.** It appears three times in the assessor and three times in clarify (once in its description), including the `(via /clarify)` note clarify writes into the revision history.
 - **The assessment browser only displays that text.** It mentions `/clarify` in messages (`tools/assessment-browser/serve.py`, `static/app.js`) but never parses it, so the wording can change without breaking the browser.
 
 #### What a generic target would change
