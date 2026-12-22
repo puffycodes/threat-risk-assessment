@@ -149,7 +149,7 @@ Risk score = Likelihood × Impact.
 |---|---|---|---|---|---|---|---|
 | A-01 | [Customer database] | [Data] | [Name] | [5] | [4] | [3] | [5] |
 | A-02 | [Web application] | [Software] | [Name] | [3] | [4] | [4] | [4] |
-| A-03 | [Data centre] | [Facility] | [Name] | [2] | [3] | [5] | [5] |
+| A-03 | [Data center] | [Facility] | [Name] | [2] | [3] | [5] | [5] |
 
 > Overall value is normally the highest of the three CIA scores.
 
@@ -220,7 +220,7 @@ Risk score = Likelihood × Impact.
 
 | Version | Change | Reason |
 |---|---|---|
-| [v0.2] | [R-03: 12 High → 8 Medium (likelihood 3 → 2)] | [Firewall blocks SSH brute force from the Internet (E-02)] |
+| [v0.2] | [R-03: 12 High → 8 Medium (likelihood 3 → 2)] | [Firewall blocks SSH brute force from the internet (E-02)] |
 
 ---
 

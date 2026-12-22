@@ -158,7 +158,7 @@ Use them as follows:
 
 ## System descriptions from the summarizer
 
-Source material may be a system description written by the summarizer agent from an earlier assessment. You can recognise one by its title, which starts `System Description:`, and its "How to use this file" section. Each item starts with a label and ends with its source. Treat each item by its label:
+Source material may be a system description written by the summarizer agent from an earlier assessment. You can recognize one by its title, which starts `System Description:`, and its "How to use this file" section. Each item starts with a label and ends with its source. Treat each item by its label:
 
 | Label | How to treat it |
 |---|---|

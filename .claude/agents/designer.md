@@ -54,20 +54,20 @@ If an output file already exists, read it first and update it rather than overwr
      - **Replace:** supersedes an assumed or ineffective existing control.
    - Set priority from the highest *current* TRA rating among the risks the control treats: P1 Critical, P2 High, P3 Medium, P4 Low.
    - Set the target date to the earliest date in TRA §9 (Risk treatment plan) among the actions the control implements. Use an action's own date where the TRA gives one ("by YYYY-MM-DD"), otherwise its risk's target date. For a recurring action, also give the interval ("then yearly").
-   - Add a compliance reference only for frameworks the TRA says apply in TRA §2.6 (Legal, regulatory and policy requirements), and note when applicability depends on an open question. Use WebSearch or WebFetch to confirm requirement numbers if you're unsure. If a requirement is stricter than the TRA (for example, a shorter review period), state both figures in the control after "DIFFERENCE:", and list the control under the differences in control list §1 (How to read this list). Don't change the TRA.
+   - Add a compliance reference only for frameworks that TRA §2.6 (Legal, regulatory and policy requirements) says apply, and note when applicability depends on an open question. Use WebSearch or WebFetch to confirm requirement numbers if you're unsure. If a requirement is stricter than the TRA (for example, a shorter review period), state both figures in the control after "DIFFERENCE:", and list the control under the differences in control list §1 (How to read this list). Don't change the TRA.
    - If a control may already be met once an open question is answered (for example, the TRA doesn't credit a claimed control until someone confirms it), write it as evidence collection and list it under the conditional controls in control list §1 (How to read this list).
    - Say how to verify each control: the evidence or test that shows it works.
 6. **Build the design.**
    - Describe the current state in design §3 (Current state (as evidenced)) only from evidence (TRA facts and clarification answers), with citations.
    - Derive the design principles (DP-) in design §2 (Design principles) from the main drivers in the TRA.
-   - Draw the target architecture in design §4 (Target architecture) as an ASCII diagram, labelling elements with their controls.
+   - Draw the target architecture in design §4 (Target architecture) as an ASCII diagram, labeling elements with their controls.
    - Define the zones and trust boundaries in design §5 (Security zones and trust boundaries).
    - Define the allowed data flows (F-) in design §6 (Data flows) with protocols and ports. State that everything else is denied.
    - Write the four sections that cut across components:
      - **Design §7 (Data classification and handling):** one row for each data type in TRA §2.2 (In scope) and each data asset in TRA §4 (Asset inventory and valuation). Take the classification from the asset's confidentiality rating, or from the organization's scheme if the TRA gives one.
      - **Design §8 (Identity and access):** one row for each group of people or kind of account, including service accounts and API keys.
      - **Design §9 (Cryptography and secrets):** where encryption is used, and every secret in TRA §4 (Asset inventory and valuation).
-     - **Design §10 (Logging and monitoring):** one row for each log source. Take a retention period from a compliance requirement only if the TRA says the framework applies in TRA §2.6 (Legal, regulatory and policy requirements).
+     - **Design §10 (Logging and monitoring):** one row for each log source. Take a retention period from a compliance requirement only if TRA §2.6 (Legal, regulatory and policy requirements) says the framework applies.
 
      In each cell, give the current state with a citation, a recommendation marked "(R)", or "TBD (Q-nn)" when it depends on an open question. Don't fill a gap with a guess. If the TRA lists an item that TRA §9 (Risk treatment plan) doesn't cover (for example a secret with no treatment), still list it, say it has no treatment, and report it as a gap in the TRA.
    - Write one component subsection per area in design §11 (Component design). Each lists its controls (SC-) and the risks (R-) it treats. Refer to the four cross-cutting sections instead of repeating them.

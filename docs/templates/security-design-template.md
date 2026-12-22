@@ -38,7 +38,7 @@
 | ID | Principle | Why (TRA reference) |
 |---|---|---|
 | DP-01 | [Minimize the sensitive-data footprint] | [R-01, R-03; §2.6 privacy legislation] |
-| DP-02 | [Defence in depth at the internet boundary] | [R-02] |
+| DP-02 | [Defense in depth at the internet boundary] | [R-02] |
 | DP-03 | [Least privilege for all administrative access] | [R-01; V-01] |
 
 ---
@@ -49,7 +49,7 @@
 
 | Element | Current state | Evidence |
 |---|---|---|
-| [Web server] | [Internet-facing, version X] | [TRA §2.4; Q-03 answer] |
+| [Web server] | [internet-facing, version X] | [TRA §2.4; Q-03 answer] |
 | [Admin access] | [Password only, no MFA] | [TRA V-01] |
 | [Backups] | [Nightly, restores not tested] | [TRA C-02] |
 

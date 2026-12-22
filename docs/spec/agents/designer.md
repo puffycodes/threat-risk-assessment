@@ -24,7 +24,7 @@
 - 1. Purpose and basis: a target design derived from the TRA, not an as-built description
 - 2. Design principles (DP-), each tied to the TRA risks behind it
 - 3. Current state: only evidenced facts, with citations, and a diagram
-- 4. Target architecture diagram, with each element labelled with its controls (SC-)
+- 4. Target architecture diagram, with each element labeled with its controls (SC-)
 - 5. Security zones and trust boundaries
 - 6. Data flows (F-): from, to, protocol and port, data, controls; everything not listed is denied
 - 7. Data classification and handling: each data type and data asset, with classification, where stored, protection at rest and in transit, retention, owner, controls
@@ -75,7 +75,7 @@
 - Priority comes from the highest current TRA rating among the risks a control treats: P1 Critical, P2 High, P3 Medium, P4 Low
 - Target dates come from TRA §9 (Risk treatment plan): the earliest date among the actions a control implements, using an action's own date where the TRA gives one, otherwise its risk's target date; give the interval of a recurring action
 - A control that may already be met if an open question confirms it is a conditional control: write it as evidence collection and list it in control list §1 (How to read this list)
-- Cite compliance requirements only for frameworks the TRA says apply in TRA §2.6 (Legal, regulatory and policy requirements), and note when applicability depends on an open question
+- Cite compliance requirements only for frameworks that TRA §2.6 (Legal, regulatory and policy requirements) says apply, and note when applicability depends on an open question
 - If a compliance requirement is stricter than the TRA, show both figures in the control after "DIFFERENCE:" and list the control in control list §1 (How to read this list); don't change the TRA
 
 ### Evidence and honesty

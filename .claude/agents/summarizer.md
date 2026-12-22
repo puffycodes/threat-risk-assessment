@@ -76,7 +76,7 @@ Mark every item with exactly one label:
 
 Tag a Given item **unverified** when its source doesn't record who gave it, or when the TRA or another source doubts it (for example, an answer that matched an example in the question). Write the label as `**Given (unverified):**` in bullets, and `Given (unverified)` in a table's Label column. Unverified items are still Given; the tag tells the assessor to weigh them with care.
 
-Rules for labelling:
+Rules for labeling:
 - Cite the original source for a Given item, not the TRA's E- reference. Follow the E- reference in TRA Appendix B (Evidence and open questions) to the file, line or answer it quotes, and confirm it says what the item says. If you can't confirm it, label the item Assumed.
 - If a clarification answer confirms or contradicts a TRA assumption, the answer wins: label the item Given and cite the answer.
 - An answer in part makes an item Given only for the part that was answered.
