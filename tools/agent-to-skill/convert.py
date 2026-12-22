@@ -70,15 +70,16 @@ SOURCES = [
     ".claude/skills/clarify/SKILL.md",
 ]
 
+# title: the heading of the README.md.
 # neutral: replace Claude Code tool names and features with plain wording.
 # generic: also follow the Agent Skills specification exactly, with no host in
 # mind: add `compatibility`, drop the /clarify slash command, and allow hosts
 # that reach files only through a shell.
 TARGETS = {
-    "claude-code": {"skills_dir": ".claude/skills", "label": "Claude Code", "neutral": False, "generic": False},
-    "cursor": {"skills_dir": ".cursor/skills", "label": "Cursor", "neutral": True, "generic": False},
-    "copilot": {"skills_dir": ".github/skills", "label": "GitHub Copilot", "neutral": True, "generic": False},
-    "generic": {"skills_dir": "skills", "label": "any Agent Skills host", "neutral": True, "generic": True},
+    "claude-code": {"skills_dir": ".claude/skills", "title": "Threat Risk Assessment Skills for Claude Code", "neutral": False, "generic": False},
+    "cursor": {"skills_dir": ".cursor/skills", "title": "Threat Risk Assessment Skills for Cursor", "neutral": True, "generic": False},
+    "copilot": {"skills_dir": ".github/skills", "title": "Threat Risk Assessment Skills for GitHub Copilot", "neutral": True, "generic": False},
+    "generic": {"skills_dir": "skills", "title": "Threat Risk Assessment Agent Skills", "neutral": True, "generic": True},
 }
 
 # Frontmatter kept for each kind of target. Claude Code reads its own
@@ -601,7 +602,7 @@ takes uploads. Each skill's `compatibility` field says what the host must provid
     else:
         install = (f"Copy the folders under `{d}/` into the `{d}/` folder of the project where you'll run "
                    "the assessments:")
-    return f"""# TRA skills for {target['label']}
+    return f"""# {target['title']}
 
 {INTRODUCTION}
 
