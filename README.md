@@ -6,7 +6,7 @@ Compared with a one-off TRA:
 
 - **It stays current.** When the system changes or a question is answered, you re-assess instead of starting again. The rating history records which risks moved and why.
 - **It's consistent.** Every assessment follows the same 11-step process, templates and risk matrix, so results are easier to compare.
-- **Facts and assumptions are kept apart.** Facts cite their source, assumptions are numbered and labelled, and a control with no evidence is never rated effective.
+- **Facts and assumptions are kept apart.** Facts cite their source, assumptions are numbered and labeled, and a control with no evidence is never rated effective.
 - **Unknowns get followed up.** Gaps become tracked questions, and each answer feeds into the next re-assessment.
 - **It goes beyond the report.** The assessment leads to a target security design and a control list with priorities, target dates and verification steps.
 - **It's traceable.** Stable IDs link the evidence, risks and controls, so you can trace each control back to the risks it treats.
