@@ -58,7 +58,7 @@ If an output file already exists, read it first and update it rather than overwr
    - If a control may already be met once an open question is answered (for example the TRA doesn't credit a claimed control until someone confirms it), write it as evidence collection and list it under the conditional controls in control list §1 (How to read this list).
    - Say how to verify each control: the evidence or test that shows it works.
 6. **Build the design.**
-   - Describe the current state in design §3 (Current state (as evidenced)) only from evidence (TRA facts and clarification answers), with citations.
+   - Describe the current state in design §3 (Current state) only from evidence (TRA facts and clarification answers), with citations.
    - Derive the design principles (DP-) in design §2 (Design principles) from the main drivers in the TRA.
    - Draw the target architecture in design §4 (Target architecture) as an ASCII diagram, labeling elements with their controls.
    - Define the zones and trust boundaries in design §5 (Security zones and trust boundaries).
@@ -85,7 +85,7 @@ If an output file already exists, read it first and update it rather than overwr
    - Every data type in TRA §2.2 (In scope) and every data asset in TRA §4 (Asset inventory and valuation) appears in design §7 (Data classification and handling).
    - Every secret in TRA §4 (Asset inventory and valuation) appears in design §9 (Cryptography and secrets).
    - The counts by priority and by status in control list §2 (Summary) match control list §3 (Control list).
-   - Every existing control (C-) in TRA §7 (Existing controls) appears in control list §5 (Existing controls (TRA §7) and what happens to them).
+   - Every existing control (C-) in TRA §7 (Existing controls) appears in control list §5 (Existing controls and what happens to them).
 
 ## Templates
 

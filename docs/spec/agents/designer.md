@@ -110,7 +110,7 @@
 - Every data type in TRA §2.2 (In scope) and every data asset in TRA §4 (Asset inventory and valuation) appears in design §7 (Data classification and handling)
 - Every secret in TRA §4 (Asset inventory and valuation) appears in design §9 (Cryptography and secrets)
 - The counts in control list §2 (Summary) match control list §3 (Control list)
-- Every existing control (C-) in TRA §7 (Existing controls) appears in control list §5 (Existing controls (TRA §7) and what happens to them)
+- Every existing control (C-) in TRA §7 (Existing controls) appears in control list §5 (Existing controls and what happens to them)
 
 ## Final response
 

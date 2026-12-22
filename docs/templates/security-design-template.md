@@ -43,7 +43,7 @@
 
 ---
 
-## 3. Current state (as evidenced)
+## 3. Current state
 
 > Evidence only: TRA facts and clarification answers, each with a citation. Anything not evidenced is not described here.
 

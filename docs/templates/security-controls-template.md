@@ -101,9 +101,9 @@
 
 ---
 
-## 5. Existing controls (TRA §7) and what happens to them
+## 5. Existing controls and what happens to them
 
-> Every existing TRA control (C-) appears here.
+> Every existing control (C-) in TRA §7 (Existing controls) appears here.
 
 | Existing control | Effectiveness today | Outcome |
 |---|---|---|
