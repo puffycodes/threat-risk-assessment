@@ -61,7 +61,7 @@ Leave out the risk assessment:
 - assumptions that are about the assessment rather than the system, such as an attacker's skill or the organization's risk appetite
 - facts from public sources the TRA consulted, such as end-of-life dates, known vulnerabilities (CVEs) in a version, or what a standard requires. Keep the fact about the system they relate to (for example "The server runs Ubuntu 22.04") and leave the research to the assessor.
 
-For a borderline item, ask: **would this still be true if nobody had assessed the system?** If yes, it is system information. If no, it is a judgement: leave it out, or state the fact behind it instead. For example, write "Routine patching runs every six months", not "Patching is slow".
+For a borderline item, ask: **would this still be true if nobody had assessed the system?** If yes, it is system information. If no, it is a judgment: leave it out, or state the fact behind it instead. For example, write "Routine patching runs every six months", not "Patching is slow".
 
 Don't use the TRA's item IDs (A-, T-, V-, C-, R-, AS-, SE-, E-) as identifiers in the summary. The assessor assigns its own. TRA references may appear only inside a **Source** citation.
 

@@ -5,7 +5,7 @@
 - Show how data moves between people, the agents and skill, the files on disk and the assessment browser, and which flows leave the machine.
 - Give the workspace's own TRA-style view of itself: what holds subject data, who can reach it, and what protects it.
 
-## Requirement
+## Requirements
 
 - Generate one page, docs/project-data-flow.html, from tools/data-flow-diagram/generate.py and tools/data-flow-diagram/template.html
     - The generator holds the diagram: its nodes, trust boundaries and numbered flows
@@ -31,9 +31,9 @@
 - Work on a phone-sized screen, in light and dark themes
     - The diagram scrolls sideways rather than shrinking past reading size
 
-## Constraint
+## Constraints
 
 - Use only the Python standard library.
 - The page must open from disk in a web browser, with no server.
-- Load nothing from the Internet except the page's web fonts, and read well without them.
+- Load nothing from the internet except the page's web fonts, and read well without them.
 - Should not need to invoke any agents or skills.

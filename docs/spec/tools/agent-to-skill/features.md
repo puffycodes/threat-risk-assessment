@@ -6,7 +6,7 @@
 - Allow the built skills to be handed out as one archive per environment, with a version that traces back to a commit.
 - This project keeps running the agents as agents; see "Agent vs Skill" in docs/design-considerations.md.
 
-## Requirement
+## Requirements
 
 - Build the skills (tools/agent-to-skill/convert.py)
     - Build from .claude/agents/assessor.md, designer.md, summarizer.md and .claude/skills/clarify/SKILL.md
@@ -58,7 +58,7 @@
     - Check every target before writing any archive
     - Packing the same build twice gives the same bytes
 
-## Constraint
+## Constraints
 
 - Use only the Python standard library (Python 3.9 or later), and git for the version.
 - Never send anything over the network.

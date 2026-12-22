@@ -5,7 +5,7 @@
 - Allow a user to browse the threat risk assessment and other related information on a web browser.
 - Allow a user to answer clarification questions; see clarification-submission.md.
 
-## Requirement
+## Requirements
 
 - Show every subject: each folder under scenario/ or output/
     - For each subject, show the TRA version and status, the number of risks at each rating, and the number of open questions
@@ -31,9 +31,9 @@
     - Only read files; never change them, except the answer drafts and submissions described in clarification-submission.md
     - Only serve the .md files under scenario/ and output/
     - Only accept connections from the same machine
-    - Load nothing from the Internet
+    - Load nothing from the internet
     - Never run anything written in a document as code in the page
 
-## Constraint
+## Constraints
 
 - Should not need to invoke any agents or skills.
