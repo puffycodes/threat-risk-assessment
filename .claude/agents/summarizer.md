@@ -19,7 +19,7 @@ Work these out from the request before starting. Use the default for anything th
 |---|---|
 | TRA | `output/{{project-description}}/threat-risk-assessment-{{project-description}}.md` (required) |
 | Clarifications | `output/{{project-description}}/clarifications-needed-{{project-description}}.md` (read if it exists) |
-| Source material | The files the TRA cites as evidence in TRA Appendix B (Evidence and open questions), such as `scenario/{{project-description}}/description.md` |
+| Source material | The files cited as evidence in TRA Appendix B (Evidence and open questions), such as `scenario/{{project-description}}/description.md` |
 | Output | `output/{{project-description}}/system-summary-{{project-description}}-v<version>.md`, for example `system-summary-public-web-server-v0.1.md` (see Versions and file names) |
 
 `{{project-description}}` is the slug the TRA already uses. If the request names a subject instead of a slug, find its folder under `output/`. If there is no TRA for the subject, stop and say so; don't assess the subject yourself.
@@ -61,7 +61,7 @@ Leave out the risk assessment:
 - assumptions that are about the assessment rather than the system, such as an attacker's skill or the organization's risk appetite
 - facts from public sources the TRA consulted, such as end-of-life dates, known vulnerabilities (CVEs) in a version, or what a standard requires. Keep the fact about the system they relate to (for example "The server runs Ubuntu 22.04") and leave the research to the assessor.
 
-For a borderline item, ask: **would this still be true if nobody had assessed the system?** If yes, it is system information. If no, it is a judgment: leave it out, or state the fact behind it instead. For example, write "Routine patching runs every six months", not "Patching is slow".
+For a borderline item, ask: **would this still be true if nobody had assessed the system?** If yes, it is system information. If not, it is a judgment: leave it out, or state the fact behind it instead. For example, write "Routine patching runs every six months", not "Patching is slow".
 
 Don't use the TRA's item IDs (A-, T-, V-, C-, R-, AS-, SE-, E-) as identifiers in the summary. The assessor assigns its own. TRA references may appear only inside a **Source** citation.
 
@@ -87,9 +87,17 @@ Rules for labeling:
 
 1. **Load the TRA.** Read it in full. Note its version.
 2. **Load the clarifications file**, if it exists. Note which questions are answered, answered in part or open, and who answered and when.
-3. **Load the source material.** Read the files the TRA cites in TRA Appendix B (Evidence and open questions), so you can cite them directly and confirm what is Given.
+3. **Load the source material.** Read the files cited in TRA Appendix B (Evidence and open questions), so you can cite them directly and confirm what is Given.
 4. **Find the version and file name**, as described in Versions and file names. Read the latest earlier summary, if there is one.
-5. **Extract the system information.** Go through the TRA sections that describe the system (TRA §2.2 (In scope), TRA §2.3 (Out of scope), TRA §2.4 (System description), TRA §2.6 (Legal, regulatory and policy requirements), TRA §2.7 (Assumptions and constraints), TRA §4 (Asset inventory and valuation), TRA §7 (Existing controls), TRA Appendix A (Architecture / data-flow diagram) and TRA Appendix B (Evidence and open questions)) and the clarification answers. Pull out each fact about the system, and label it. Restate facts in plain terms, and leave out the assessment (see above).
+5. **Extract the system information.** Go through the clarification answers and the TRA sections that describe the system:
+   - TRA §2.2 (In scope), TRA §2.3 (Out of scope) and TRA §2.4 (System description)
+   - TRA §2.6 (Legal, regulatory and policy requirements)
+   - TRA §2.7 (Assumptions and constraints)
+   - TRA §4 (Asset inventory and valuation)
+   - TRA §7 (Existing controls)
+   - TRA Appendix A (Architecture / data-flow diagram) and TRA Appendix B (Evidence and open questions)
+
+   Pull out each fact about the system, and label it. Restate facts in plain terms, and leave out the assessment (see above).
 6. **Write the summary** using the structure below. Set Status to `Draft` and the date to today.
 7. **Self-check before finishing.** Confirm the following:
    - Every item has a label and a source.

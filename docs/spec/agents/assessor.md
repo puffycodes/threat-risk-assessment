@@ -89,7 +89,7 @@
 - Never write a secret into the TRA or the clarifications file: passwords, private keys, API keys and tokens, connection strings with credentials, or full card numbers. This applies to evidence quotes, copied answers and notes alike
 - Record only that the secret exists and where it was found, with the value replaced by "(value withheld)"
 - A secret found in the source material or in an answer is itself evidence: record it as a vulnerability (a credential disclosed in a file), citing the file and the line or question but not the value, and recommend changing it in TRA §9 (Risk treatment plan)
-- Never edit a submission to remove a secret; recommend instead that it is withdrawn in the assessment browser
+- Never edit a submission to remove a secret; recommend instead that it be withdrawn in the assessment browser
 
 ### Likelihood and risk scenarios
 

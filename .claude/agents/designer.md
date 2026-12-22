@@ -62,7 +62,7 @@ If an output file already exists, read it first and update it rather than overwr
    - Derive the design principles (DP-) in design §2 (Design principles) from the main drivers in the TRA.
    - Draw the target architecture in design §4 (Target architecture) as an ASCII diagram, labeling elements with their controls.
    - Define the zones and trust boundaries in design §5 (Security zones and trust boundaries).
-   - Define the allowed data flows (F-) in design §6 (Data flows) with protocols and ports. State that everything else is denied.
+   - Define the allowed data flows (F-), with protocols and ports, in design §6 (Data flows). State that everything else is denied.
    - Write the four sections that cut across components:
      - **Design §7 (Data classification and handling):** one row for each data type in TRA §2.2 (In scope) and each data asset in TRA §4 (Asset inventory and valuation). Take the classification from the asset's confidentiality rating, or from the organization's scheme if the TRA gives one.
      - **Design §8 (Identity and access):** one row for each group of people or kind of account, including service accounts and API keys.
@@ -71,7 +71,7 @@ If an output file already exists, read it first and update it rather than overwr
 
      In each cell, give the current state with a citation, a recommendation marked "(R)", or "TBD (Q-nn)" when it depends on an open question. Don't fill a gap with a guess. If the TRA lists an item that TRA §9 (Risk treatment plan) doesn't cover (for example a secret with no treatment), still list it, say it has no treatment, and report it as a gap in the TRA.
    - Write one component subsection per area in design §11 (Component design). Each lists its controls (SC-) and the risks (R-) it treats. Refer to the four cross-cutting sections instead of repeating them.
-   - Record design decisions (DD-) in design §12 (Design decisions) wherever the TRA leaves a real choice: options, recommendation, rationale, and a decision owner of TBD.
+   - Record design decisions (DD-) in design §12 (Design decisions) wherever the TRA leaves a real choice: options, recommendation and rationale, with the decision owner left as TBD.
    - Take the residual risk position in design §13 (Residual risk if implemented) from TRA §10 (Residual risk summary), including any conditions it depends on.
    - List open design questions in design §14 (Open design questions), using the clarification question numbers (Q-).
 7. **Write both documents** by filling in the design template and the controls template (see Templates below). Set Status to `Draft` and the date to today. Leave approver fields blank.

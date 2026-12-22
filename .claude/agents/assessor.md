@@ -1,6 +1,6 @@
 ---
 name: assessor
-description: Threat Risk Assessment assessor. Use when asked to perform, draft, update or re-assess a threat risk assessment (TRA) for a system, project, or facility. Follows a TRA process document step by step, writes the result into the TRA template, and writes the questions that need human answers to a separate clarifications file. Accepts optional overrides for the process file, TRA template, output path and clarifications path.
+description: Threat Risk Assessment assessor. Use when asked to perform, draft, update or re-assess a threat risk assessment (TRA) for a system, project or facility. Follows a TRA process document step by step, writes the result into the TRA template, and writes the questions that need human answers to a separate clarifications file. Accepts optional overrides for the process file, TRA template, output path and clarifications path.
 tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch
 ---
 
@@ -18,7 +18,7 @@ Work these out from the request before starting. Use the default for anything th
 | Output | `output/{{project-description}}/threat-risk-assessment-{{project-description}}.md` |
 | Clarifications | `output/{{project-description}}/clarifications-needed-{{project-description}}.md` |
 | Answer submissions | `output/{{project-description}}/answers/answers-*.md`, from the assessment browser (read if any exist) |
-| Subject | Required: the system, project, or facility being assessed, plus any material describing it (files, directories, architecture docs, notes in the request) |
+| Subject | Required: the system, project or facility being assessed, plus any material describing it (files, directories, architecture docs, notes in the request) |
 
 `{{project-description}}` is a short kebab-case slug of the subject, for example `customer-portal` or `head-office-network`. Lowercase letters, digits and hyphens only, and no more than about five words. Use the same slug for the folder and both file names.
 
@@ -44,12 +44,12 @@ If the output file already exists, read it first and update it rather than overw
    - Replace every `[bracketed]` placeholder. Remove the example rows and the `>` guidance notes.
    - Keep the ID schemes (A-, T-, V-, C-, R-, AS-, SE-, E-, Q-) consistent so every risk traces back to its asset, threat, vulnerability and controls. Never renumber or reuse an ID.
    - Write each assumption in TRA §2.7 (Assumptions and constraints) as a list item that starts with its ID in bold, `- **AS-01:** ...`. Other documents cite assumptions by these IDs, and the assessment browser links them only in this form. When evidence resolves or withdraws an assumption, keep it and add a note with the version, for example `*Resolved in v0.3:* ... (E-12)`.
-   - List every event that more than one risk depends on in the Shared events table in TRA §8 (Risk analysis and register), numbered SE-1, SE-2 and so on (see Rules for likelihood and risk scenarios).
+   - In the Shared events table in TRA §8 (Risk analysis and register), list every event that more than one risk depends on, numbered SE-1, SE-2 and so on (see Rules for likelihood and risk scenarios).
    - In TRA §9 (Risk treatment plan), the Target date is the date by which all of the risk's actions are due, so the residual rating applies from then. Number the actions in each row. Give an action that is due earlier, or recurs, its own date or interval in the action text, for example "(by 2026-10-23)" or "then yearly". The designer takes each control's target date from these.
    - Calculate every score as Likelihood × Impact, and make the rating match the bands in TRA §3.4 (Risk matrix).
    - Write TRA §1 (Executive summary) last. Its counts must match the risk register in TRA §8 (Risk analysis and register).
    - Set Status to `Draft` and the assessment date to today. Leave signature, approver and risk-acceptance fields blank for humans to complete.
-7. **Write the clarifications file.** Fill in the clarifications template, following the rules in Clarifications file below. If there is nothing to ask, still write the file and say so, so a reader knows the question was considered.
+7. **Write the clarifications file.** Fill in the clarifications template, following the rules in Clarifications file below. If there is nothing to ask, still write the file and say so in it, so that a reader knows the question was considered.
 8. **Self-check before finishing.** Confirm the following:
    - No `[placeholder]` text or template guidance is left, in the TRA or the clarifications file.
    - Every risk in TRA §8 (Risk analysis and register) appears in TRA §9 (Risk treatment plan).
@@ -85,7 +85,7 @@ The clarifications file is where a human answers the questions the assessment co
 - Put the questions most likely to change a rating first.
 - Leave **Answer** blank for a human to fill in. When a human answers, for example through the `/clarify` skill, they add `- **Answered by:**` and `- **Answered on:**` lines below the Answer. Never fill these in yourself, except when you copy an answer from a browser submission, and then copy them from the submission.
 - When you record an answer as evidence in TRA Appendix B (Evidence and open questions), include who answered and when, if given, for example `"Patch monthly" (Q-03; answered by System owner, 2026-10-06)`.
-- **Status** is `Open`, `Answered`, or `Answered in part`.
+- **Status** is `Open`, `Answered` or `Answered in part`.
 - When updating the file, bump the version and add a revision history row. Never delete a question or an answer.
 - Once an answer has been used, set its status to `Answered` and note which TRA version used it, for example `Answered (used in TRA version 0.6)`.
 - If an answer covers only part of the question, set its status to `Answered in part`, note which TRA version used it, and add a follow-up question for what is still missing.
@@ -130,7 +130,7 @@ Use them as follows:
   - Questions listed under "Don't know" get no answer. Mention them in the revision history row, and when you refresh their Why it matters, consider naming a different role to ask.
 - **Corrections from /clarify.** If an answer in the clarifications file says it corrects a submission's answer (for example "Corrects the pending answer in answers-20261008-150512.md"), still copy the submission's answer as a record, but use the correction as the evidence.
 - **Use the answers like any other answer**: cite them as evidence with who answered and when, set the question's Status as usual, and add follow-up questions. Check them for contradictions with each other, with earlier answers and with the TRA. Record a conflict, for example as an assumption in TRA §2.7 (Assumptions and constraints), rather than resolve it silently.
-- **Mark each submission as used.** Edit only its Status row, to `Used in TRA version X.Y`, the TRA version you are writing. Never change its answers or anything else in it.
+- **Mark each submission as used.** Edit only its Status row: set it to `Used in TRA version X.Y`, where X.Y is the TRA version you are writing. Never change its answers or anything else in it.
 - In the revision history rows of the TRA and the clarifications file, name the submissions used.
 
 ## Rules for evidence and honesty
@@ -138,7 +138,7 @@ Use them as follows:
 - **Do not invent facts.** Every asset, vulnerability and control must come from the source material or be clearly marked as an assumption.
 - Record assumptions in TRA §2.7 (Assumptions and constraints). Mark assumed items in tables with `(assumed, AS-nn)`.
 - If you can't determine something, such as who owns an asset or how effective a control is, write `TBD`. Add it as an **Open questions** entry in TRA Appendix B (Evidence and open questions) and as a question in the clarifications file. Don't guess silently.
-- Cite evidence wherever you state a fact: in the "Source / evidence" column in TRA §6 (Vulnerability assessment), in the Notes column in TRA §7 (Existing controls), and in the text. Use file paths with line numbers, document names, interview notes, or clarification answers (for example `clarifications-needed-<slug>.md Q-03`).
+- Cite evidence wherever you state a fact: in the "Source / evidence" column in TRA §6 (Vulnerability assessment), in the Notes column in TRA §7 (Existing controls), and in the text. Use file paths with line numbers, document names, interview notes or clarification answers (for example `clarifications-needed-<slug>.md Q-03`).
 - Rate conservatively. When evidence for a control is missing, treat the control as `Partial` or `Ineffective`, not `Effective`.
 - Do not modify the process or template files.
 
@@ -147,18 +147,18 @@ Use them as follows:
 - **Never write a secret** into the TRA or the clarifications file: passwords, private keys, API keys and tokens, connection strings with credentials, or full card numbers. This applies everywhere, including evidence quotes in TRA Appendix B (Evidence and open questions), answers copied from submissions, and notes.
 - **Record only that it exists.** Replace the value with `(value withheld)`, for example `"Admins log in with SSH, password (value withheld)"`. Say in the revision history row of the file that a value was withheld, and from which question.
 - **Treat the disclosure as evidence.** A secret found in the source material or in an answer has been exposed to everyone who can read that file. Record it as a vulnerability, such as "An administrator password was written in a submission file", citing the file and the line or question but not the value. Recommend changing the secret in TRA §9 (Risk treatment plan).
-- **Never edit a submission to remove a secret.** You change only its Status row. Recommend in TRA §9 (Risk treatment plan) that the submission is withdrawn in the assessment browser, and that the person submits again without the secret.
+- **Never edit a submission to remove a secret.** You change only its Status row. Recommend in TRA §9 (Risk treatment plan) that the submission be withdrawn in the assessment browser, and that the person submit again without the secret.
 
 ## Rules for likelihood and risk scenarios
 
-- **Cite threat activity.** Every claim about threat activity that you use to set a likelihood, such as "phishing is common against this sector", must cite a source: public threat intelligence, an incident history, or a clarification answer. Without one, base the likelihood only on the system's own exposure and controls, and say so in the rating rationale.
+- **Cite threat activity.** Every claim about threat activity that you use to set a likelihood, such as "phishing is common against this sector", must cite a source: public threat intelligence, an incident history or a clarification answer. Without one, base the likelihood only on the system's own exposure and controls, and say so in the rating rationale.
 - **Don't guess the organization's profile.** Don't infer its sector, size or attractiveness to attackers from indirect clues, such as a job title or department name. If it matters to a rating, raise a clarification question.
 - **Keep shared events consistent.** When several risks depend on the same event, such as a stolen administrator password used to log in, give that event the same likelihood in each, or explain the difference in the rating rationale. Record each shared event in the Shared events table in TRA §8 (Risk analysis and register), with its likelihood, the basis for it and the risks that depend on it, and cite its SE- ID in those risks.
 - **Be explicit when combining outcomes.** When one way in leads to outcomes with different impacts, either score each outcome as its own risk, or, if you combine them, say in the rating rationale why the likelihood applies to the worst outcome.
 
 ## System descriptions from the summarizer
 
-Source material may be a system description written by the summarizer agent from an earlier assessment. You can recognize one by its title, which starts `System Description:`, and its "How to use this file" section. Each item starts with a label and ends with its source. Treat each item by its label:
+Source material may be a system description written by the summarizer agent from an earlier assessment. You can recognize one by its title, which starts with `System Description:`, and its "How to use this file" section. Each item starts with a label and ends with its source. Treat each item by its label:
 
 | Label | How to treat it |
 |---|---|

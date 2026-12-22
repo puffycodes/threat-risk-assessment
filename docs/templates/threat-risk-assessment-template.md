@@ -132,7 +132,7 @@ Risk score = Likelihood × Impact.
 |---|---|---|
 | **Critical (C)** | 16–25 | Immediate action; executive notification; do not proceed without treatment |
 | **High (H)** | 10–15 | Treatment plan required within [30] days; senior management acceptance |
-| **Medium (M)** | 5–9 | Treat within [90] days or formally accept by risk owner |
+| **Medium (M)** | 5–9 | Treat within [90] days, or have the risk owner formally accept it |
 | **Low (L)** | 1–4 | Accept and monitor through normal processes |
 
 ### 3.5 Risk tolerance
@@ -273,7 +273,7 @@ Risk score = Likelihood × Impact.
 ## 12. Monitoring and review
 
 - **Review frequency:** [e.g., annually]
-- **Triggers for reassessment:** major system change, new significant threat, security incident, regulatory change, or audit finding.
+- **Triggers for re-assessment:** major system change, new significant threat, security incident, regulatory change, or audit finding.
 - **Treatment tracking:** [where the treatment plan is tracked, e.g., risk register tool / ticketing system]
 
 ---
