@@ -104,6 +104,7 @@
 
 - Every action in TRA §9 (Risk treatment plan) maps to a control
 - Every risk in TRA §8 (Risk analysis and register) appears in control list §4 (Risk coverage), with ratings that match the TRA
+- Every risk in control list §4 (Risk coverage) has at least one control, or None with the gap reported
 - Control list §4 (Risk coverage) matches the Risks treated column in control list §3 (Control list)
 - Every SC- ID in the design exists in control list §3 (Control list)
 - Every data type in TRA §2.2 (In scope) and every data asset in TRA §4 (Asset inventory and valuation) appears in design §7 (Data classification and handling)

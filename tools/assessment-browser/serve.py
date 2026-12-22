@@ -220,7 +220,8 @@ def answer_lines(text):
     out = []
     for line in text.split("\n"):
         stripped = line.lstrip()
-        if re.match(r"([#|>]|[-*+]\s|\d+[.)]\s|```|~~~)", stripped):
+        # A line of only - or = would turn the line above it into a heading.
+        if re.match(r"([#|>]|[-*+]\s|\d+[.)]\s|```|~~~|[-=]+\s*$)", stripped):
             line = line[: len(line) - len(stripped)] + "\\" + stripped
         out.append(line)
     return out

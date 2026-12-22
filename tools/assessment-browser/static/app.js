@@ -472,7 +472,7 @@ function parseSubmission(text) {
   const t = parseTables(text).find(x => /^field$/i.test(x.headers[0]));
   const meta = {};
   if (t) for (const r of t.rows) meta[plain(r[0]).toLowerCase()] = plain(r[1] || '');
-  const unescape = s => s.replace(/^\\(?=[#|>\-*+\d`~])/gm, '');
+  const unescape = s => s.replace(/^\\(?=[#|>\-*+=\d`~])/gm, '');
   const answers = parseQuestions(text).map(q => ({
     id: q.id,
     title: q.title,

@@ -5,7 +5,10 @@
 - Take a Threat Risk Assessment Process
     - Default is docs/threat-risk-assessment-process.md
 
+- Take a subject (required): the system, project or facility being assessed, plus any material describing it (files, directories, architecture documents, notes in the request)
+
 - Go through the process
+    - Use the TRA template's default likelihood and impact scales, in TRA §3.2 (Likelihood scale) and TRA §3.3 (Impact scale), unless the request or source material supplies others
 
 - Create an output using the TRA template
     - Default TRA template is docs/templates/threat-risk-assessment-template.md

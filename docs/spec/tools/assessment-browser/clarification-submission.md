@@ -59,7 +59,7 @@
 ## Rules
 
 - Record answers as the user wrote them; don't add, change or interpret anything.
-    - The one exception: put a backslash before an answer line that starts with a Markdown marker (#, |, >, a list marker, a number followed by . or ), or a code fence), so it can't be read as a heading, table, list or code block. Hide the backslash when showing the answer; the assessor keeps it when copying.
+    - The one exception: put a backslash before an answer line that starts with a Markdown marker (#, |, >, a list marker, a number followed by . or ), a code fence, or a line of only - or = characters, which would turn the line above it into a heading), so it can't be read as a heading, table, list or code block. Hide the backslash when showing the answer; the assessor keeps it when copying.
 - Show every answer already in the clarifications file for a question: the Answer and any Further answers, each with who answered and when.
 - Secrets:
     - Warn the user if an answer seems to contain a password, key or token, and suggest recording only that the item exists.
