@@ -18,7 +18,8 @@
         - copilot: .github/skills/
         - generic: skills/
     - Write one folder per skill, with a SKILL.md and copies of the process and template files it reads, so the other project needs nothing from docs/
-    - Give each target a README.md with the version, install notes, a quick start and what to know before relying on the skills
+    - Give each target a README.md with an introduction, the version, install notes, a quick start and what to know before relying on the skills
+        - The introduction is the one in this project's README.md, reworded for someone who has only the skills
         - The quick start says how to start each skill in that environment
 - Rewrite the text for each target
     - An agent's tools become the skill's allowed-tools
